@@ -1,16 +1,28 @@
-ENGLISH ZOMBIE GARDEN V27 – PWA
+ENGLISH ZOMBIE GARDEN V27.2 – PWA CHO GITHUB PAGES
 
-CÁCH ĐƯA LÊN GITHUB PAGES
-1. Giải nén gói này.
-2. Mở repository GitHub đang chứa game.
-3. Tải lên TOÀN BỘ nội dung bên trong thư mục này vào cùng thư mục gốc repository, gồm index.html, manifest.webmanifest, sw.js và thư mục icons.
-4. Nếu GitHub hỏi ghi đè index.html, hãy xác nhận. Không xóa các dữ liệu JSON sao lưu của bạn.
-5. Vào Settings > Pages, chọn Deploy from a branch, branch main, folder /(root), Save.
-6. Mở URL GitHub Pages bằng Chrome Android. Chọn menu ⋮ > Install app / Cài đặt ứng dụng.
-7. Mở từ biểu tượng English Zombie Garden trên màn hình chính. Xoay ngang điện thoại.
+Địa chỉ game: https://ngocanhtd.github.io/zombie/
 
-LƯU Ý
-- V27 giữ nguyên logic game và khóa lưu dữ liệu localStorage như V26; dữ liệu đang có trên thiết bị không tự mất khi cập nhật cùng origin.
-- Service worker cache vỏ ứng dụng để có thể mở lại offline; tài nguyên MP3 được nhập trong game vẫn nằm trong bộ nhớ trình duyệt của thiết bị.
-- Để cập nhật sau này, tải các file mới lên cùng repository. Nếu máy vẫn hiện bản cũ, đóng hẳn ứng dụng rồi mở lại hoặc xóa dữ liệu cache trang web.
-- display fullscreen và khóa landscape tùy mức hỗ trợ của Chrome/Android; một số thiết bị vẫn giữ thanh điều hướng hệ thống.
+CÀI ĐẶT / CẬP NHẬT
+1. Giải nén ZIP.
+2. Tải TOÀN BỘ nội dung bên trong ZIP lên repository zombie, ở thư mục gốc (cùng cấp index.html hiện tại).
+3. Ghi đè index.html, manifest.webmanifest, sw.js; tải cả thư mục images/towers lên.
+4. Chờ GitHub Pages cập nhật, sau đó mở lại game. Service worker đã đổi mã cache sang V27.2 để nhận bản mới.
+5. Không xóa dữ liệu trang web trong Chrome nếu muốn giữ tiến trình của hai bé.
+
+TỰ THAY ẢNH CÂY SÚNG
+- Mở thư mục images/towers.
+- Thêm ảnh PNG của bạn vào thư mục này (hoặc thay ảnh nếu đã có), dùng đúng tên file: sun.png, pea.png, nut.png, boom.png, frost.png, twin.png, chomp.png, flame.png, star.png.
+- Ảnh PNG nền trong suốt, khuyến nghị 512x512 hoặc 1024x1024.
+- Cùng một ảnh được dùng ở danh mục súng bên trái và cây súng trên bản đồ.
+- Không có ảnh thì game tự hiển thị hình mặc định.
+
+THAY ĐỔI V27.2
+- Bỏ nhãn thương hiệu lớn để tăng không gian chơi; danh mục súng chuyển thành cột dọc bên trái.
+- Hỏi từ vựng một lần khi bắt đầu mỗi màn, không tự bật giữa trận.
+- Sun tự tăng và tự cộng; hoa mặt trời tiếp tục tạo thêm Sun tự động.
+- Zombie dừng lại cắn và có thể phá hủy cây phòng thủ; nếu vượt qua hàng phòng thủ và máy cắt cỏ, bé thua màn và có thể chơi lại.
+- Bỏ bảng thông tin/nâng cấp/kỹ năng khi chạm cây.
+- Nền khu vui chơi đổi thành bãi đất tự nhiên, bỏ đường viền ô vuông; hai hồ sơ có thể tham quan khu vui chơi của nhau ở chế độ chỉ xem.
+- Các cửa sổ chính có nút đóng ✕.
+
+Tiến trình của hai bé tiếp tục lưu trong localStorage như bản trước. Nên tải bản sao lưu dữ liệu trong màn hình chọn người chơi trước khi cập nhật.
