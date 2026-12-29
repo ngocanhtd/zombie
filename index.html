@@ -2,11 +2,16 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>English Zombie Garden – Prototype V26</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#315b30">
+<meta name="description" content="English Zombie Garden – game học từ vựng tiếng Anh vui nhộn cho bé.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>English Zombie Garden – PWA V27</title>
 <style>
 :root{--ink:#263a2a;--cream:#fff4d8;--green:#3f8b4d;--gold:#ffd65a}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#17251c;color:var(--ink);font-family:Trebuchet MS,system-ui,sans-serif;touch-action:manipulation}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;min-height:100%;overflow:hidden;overscroll-behavior:none;background:#17251c;color:var(--ink);font-family:Trebuchet MS,system-ui,sans-serif;touch-action:manipulation}
 #app{height:100dvh;display:flex;flex-direction:column;background:linear-gradient(#b9e6a0,#72b85d)}
 header{height:62px;flex:none;display:flex;align-items:center;gap:10px;padding:6px 12px;background:linear-gradient(#fff4c9,#e7c77c);border-bottom:4px solid #8c6336;box-shadow:0 3px 8px #0004;z-index:3}
 .logo{font-weight:1000;font-size:clamp(14px,2.4vw,23px);color:#315b30;text-shadow:1px 2px #fff;white-space:nowrap}
@@ -64,6 +69,19 @@ canvas{width:100%;height:100%;display:block;touch-action:none}
 .backupTools{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:12px auto 2px;max-width:520px}
 .backupTools button{font-size:13px;padding:9px 12px}
 .backupTools small{display:block;flex-basis:100%;font-size:11px;color:#6d5735;line-height:1.4}
+
+/* V27 PWA: use the full app viewport and reclaim height on short landscape phones */
+html,body,#app{min-height:100%;}
+#app{height:100vh;height:100dvh;}
+@media (max-height:520px) and (orientation:landscape){
+ header{height:48px;padding:3px 7px;gap:5px;border-bottom-width:2px}
+ .seed{height:38px;min-width:38px;font-size:22px}
+ #sunBox{padding:3px 7px;font-size:12px}#sunBox b{font-size:16px}
+ button{padding:5px 8px}#pause{min-width:36px;font-size:15px}
+ main{padding:3px}#gameWrap{border-width:3px;border-radius:8px}
+ #bottom{height:18px;padding:2px;font-size:9px}
+}
+@media (display-mode:standalone){html,body{height:100%;}#app{height:100dvh;}}
 </style>
 </head>
 <body>
@@ -85,7 +103,7 @@ canvas{width:100%;height:100%;display:block;touch-action:none}
  <div class="overlay" id="pauseScreen" style="display:none"><div class="panel"><h2>⏸ Tạm dừng</h2><p>Khu vườn đang nghỉ một chút.</p><button onclick="resumeGame()">▶ Tiếp tục</button> <button onclick="openPark()">🎡 Xây khu vui chơi</button> <button onclick="openWorldMapFromGame()">🗺️ Chọn màn</button></div></div>
  <div class="overlay" id="endScreen" style="display:none"><div class="panel"><h1 id="endTitle">🌻 Hoàn thành!</h1><p id="endText"></p><button id="nextLevelBtn" onclick="selectNextLevel()">▶ Màn tiếp theo</button> <button onclick="openPark()">🎡 Xây khu vui chơi</button> <button onclick="openWorldMapFromGame()">🗺️ Chọn màn</button></div></div>
 </div></main>
-<div id="bottom">V26 · Bản hoàn thiện · 50 màn · 2 hồ sơ riêng · Sao lưu & khôi phục dữ liệu</div>
+<div id="bottom">V27 · Ứng dụng web · 50 màn · 2 hồ sơ riêng · Sao lưu & khôi phục dữ liệu</div>
 </div>
 <script>
 const canvas=document.getElementById('field'),ctx=canvas.getContext('2d'),wrap=document.getElementById('gameWrap');
@@ -454,5 +472,13 @@ async function restoreFullBackup(event){
  }catch(e){alert('Không thể khôi phục: '+e.message)}finally{event.target.value='';}
 }
 buildBank();resize();refreshProfileCards();updateSfxButton();
+</script>
+
+<script>
+// V27 PWA bootstrap. The original game data and gameplay logic remain unchanged.
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('PWA offline cache unavailable:', err)));
+}
+window.addEventListener('orientationchange', () => setTimeout(() => { if (typeof resize === 'function') resize(); }, 250));
 </script>
 </body></html>
