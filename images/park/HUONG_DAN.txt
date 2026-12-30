@@ -1,0 +1,21 @@
+Đặt file .png hoặc .gif (GIF được ưu tiên). background.svg là nền công viên.
+slide  ->  Cầu trượt
+swing  ->  Xích đu
+bench  ->  Ghế nghỉ
+flower_bed  ->  Bồn hoa
+balloon  ->  Bóng bay
+fountain  ->  Đài phun nước
+ice_cream  ->  Quầy kem
+sandbox  ->  Nhà cát
+carousel  ->  Vòng quay ngựa gỗ
+ball_house  ->  Nhà bóng
+mini_train  ->  Tàu mini
+ferris_wheel  ->  Vòng quay lớn
+play_castle  ->  Lâu đài vui chơi
+rainbow_gate  ->  Cổng cầu vồng
+old_tree  ->  Cây cổ thụ
+lamp  ->  Đèn trang trí
+fence  ->  Hàng rào
+duck_pond  ->  Hồ vịt
+music_stage  ->  Sân khấu âm nhạc
+star_gate  ->  Cổng ngôi sao
