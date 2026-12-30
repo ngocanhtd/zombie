@@ -146,7 +146,7 @@ main{gap:8px;align-items:stretch}
   <div id="sunBox">☀ <b id="sun">150</b></div>
  <button id="dailyTopBtn" onclick="openDailyMissions()">🎯 Nhiệm vụ</button><button id="playerTopBtn" onclick="backToWelcome()">👤 Đổi bé</button><button id="collectionBtn" onclick="openPark()">🎡 Khu vui chơi</button><button id="soundToggle" onclick="toggleSfx()" title="Bật/tắt hiệu ứng âm thanh">🔊 Âm thanh</button><button id="libraryBtn" onclick="openLibrary()">📚 Từ vựng</button><button id="importBtn" onclick="openImporter()">＋ Nhập từ</button><button id="pause" title="Tạm dừng">Ⅱ</button>
 </header>
-<main><aside id="seedSidebar"><div class="seedTitle">🌱 CÂY PHÒNG THỦ</div><div id="seedBank"></div></aside><div id="gameWrap"><canvas id="field"></canvas><div id="toast"></div><div id="dragGhost"></div><div id="plantRecallPanel"><b id="plantRecallName">Cây phòng thủ</b><span>Đã chọn cây này.</span><div><button onclick="recallSelectedPlant()">↩ Thu hồi về kho</button><button onclick="closePlantRecall()">Đóng</button></div></div>
+<main><aside id="seedSidebar"><div id="seedBank"></div></aside><div id="gameWrap"><canvas id="field"></canvas><div id="toast"></div><div id="dragGhost"></div><div id="plantRecallPanel"><b id="plantRecallName"></b><span>Đã chọn cây này.</span><div><button onclick="recallSelectedPlant()">↩ Thu hồi về kho</button><button onclick="closePlantRecall()">Đóng</button></div></div>
  <div class="overlay" id="welcome"><div class="panel"><h1>🌻 English Zombie Garden</h1><p>Chọn người chơi để bắt đầu khu vườn!</p><div class="profile"><button onclick="startGame('Bé 5 tuổi')">🐻 Bé 5 tuổi<small class="profileStats" id="stats5"></small></button><button onclick="startGame('Bé 6 tuổi')">🦊 Bé 6 tuổi<small class="profileStats" id="stats6"></small></button></div><p class="saveNote">🔒 Tiến trình của mỗi bé được lưu riêng trên thiết bị này.</p><div class="backupTools"><button onclick="downloadFullBackup()">💾 Sao lưu dữ liệu</button><button onclick="document.getElementById('backupFileInput').click()">📂 Khôi phục dữ liệu</button><input id="backupFileInput" type="file" accept="application/json,.json" style="display:none" onchange="restoreFullBackup(event)"><small>Sao lưu cả hai hồ sơ và kho từ vựng vào một file JSON. Nên lưu file dự phòng sau khi thêm từ mới hoặc hoàn thành nhiều màn.</small></div><p><small>Kéo thẻ cây lên ô đất để trồng. Bé 5 tuổi có ít hình lựa chọn và zombie chậm hơn; bé 6 tuổi có thêm thử thách. Game tự điều chỉnh theo kết quả của từng bé.</small></p></div></div>
  <div class="overlay" id="worldMapScreen" style="display:none"><div class="panel popupPanel"><button class="popupX" onclick="backToWelcome()">✕</button><h2>🗺️ Hành trình 50 màn</h2><p class="worldIntro" id="worldMapSummary">Hoàn thành từng màn để mở khóa chặng tiếp theo!</p><div class="worldGrid" id="worldGrid"></div><button onclick="openDailyMissions()">🎯 Nhiệm vụ hôm nay</button> <button onclick="backToWelcome()">Đổi người chơi</button></div></div>
  <div class="overlay" id="dailyMissionScreen" style="display:none;z-index:25"><div class="panel popupPanel"><button class="popupX" onclick="closeDailyMissions()">✕</button><h2>🎯 Nhiệm vụ hôm nay</h2><p id="dailyMissionSummary" class="worldIntro"></p><div id="dailyMissionList" class="missionGrid"></div><button onclick="closeDailyMissions()">Đóng</button></div></div>
@@ -637,9 +637,9 @@ canvas.addEventListener('pointerdown',ev=>{if(!running||paused||dragging)return;
   function pointerEnd(ev){if(!state.pointers.has(ev.pointerId))return;state.pointers.delete(ev.pointerId);if(state.pointers.size===1){const obj=currentObject(),pt=[...state.pointers.values()][0];if(obj&&pt){state.grabX=pt.x-(Number(obj.x)||50)/100*board.clientWidth;state.grabY=pt.y-(Number(obj.y)||50)/100*board.clientHeight;}}if(!state.pointers.size&&state.editing)saveProfile();}
   board.addEventListener('pointerup',pointerEnd,true);board.addEventListener('pointercancel',pointerEnd,true);
   const oldRender=renderPark;renderPark=function(){oldRender();const objs=currentPark().placed||[];const cells=board.querySelectorAll('.parkCell.occupied');cells.forEach((cell,i)=>{const obj=objs[i];if(obj)cell.style.transform='translate(-50%,-100%) scale('+Math.max(.55,Math.min(2.5,Number(obj.scale)||1))+')';});const prompt=ensurePrompt();if(!state.editing&&state.selectedIndex<0)prompt.style.display='none';};
-  /* Sibling gifting: transfer one inventory copy between the two local profiles. */
-  function ensureGiftUI(){let box=document.getElementById('parkGiftActions');if(!box){box=document.createElement('div');box.id='parkGiftActions';const inv=document.getElementById('parkInventory');inv.insertAdjacentElement('afterend',box);}box.innerHTML='<button type="button" id="giftParkItemBtn">🎁 Tặng vật phẩm đang chọn cho bé kia</button><small id="giftParkHint">Chọn một món trong kho để tặng 1 món.</small>';box.querySelector('button').onclick=giftSelectedItem;return box;}
-  function giftSelectedItem(){const id=parkSelected;if(!id){toast('Bé hãy chọn một vật phẩm trong kho trước nhé!');return;}const own=currentPark(),count=Number(own.items[id])||0;if(count<1){toast('Vật phẩm này không còn trong kho để tặng.');return;}const receiver=profile==='Bé 5 tuổi'?'Bé 6 tuổi':'Bé 5 tuổi';const item=PARK_ITEMS.find(x=>x.id===id);if(!item)return;if(!window.confirm('Tặng 1 '+item.name+' cho '+receiver+' nhé?'))return;const other=loadProfile(receiver);other.park=other.park||{items:{},placed:[],capacity:30,tickets:0,milestones:[]};other.park.items=other.park.items||{};own.items[id]=count-1;if(!own.items[id])delete own.items[id];other.park.items[id]=(Number(other.park.items[id])||0)+1;saveProfile();localStorage.setItem(profileKey(receiver),JSON.stringify(other));parkSelected=null;renderPark();refreshProfileCards();toast('🎁 Đã tặng '+item.name+' cho '+receiver+'!');}
+  /* Sibling gifting: create a copy for the other profile; the giver keeps the original. */
+  function ensureGiftUI(){let box=document.getElementById('parkGiftActions');if(!box){box=document.createElement('div');box.id='parkGiftActions';const inv=document.getElementById('parkInventory');inv.insertAdjacentElement('afterend',box);}box.innerHTML='<button type="button" id="giftParkItemBtn">🎁 Gửi bản sao vật phẩm cho bé kia</button><small id="giftParkHint">Chọn một món trong kho để gửi bản sao; bé vẫn giữ món gốc.</small>';box.querySelector('button').onclick=giftSelectedItem;return box;}
+  function giftSelectedItem(){const id=parkSelected;if(!id){toast('Bé hãy chọn một vật phẩm trong kho trước nhé!');return;}const own=currentPark(),count=Number(own.items[id])||0;if(count<1){toast('Vật phẩm này không còn trong kho để tặng.');return;}const receiver=profile==='Bé 5 tuổi'?'Bé 6 tuổi':'Bé 5 tuổi';const item=PARK_ITEMS.find(x=>x.id===id);if(!item)return;if(!window.confirm('Gửi bản sao '+item.name+' cho '+receiver+' nhé?'))return;const other=loadProfile(receiver);other.park=other.park||{items:{},placed:[],capacity:30,tickets:0,milestones:[]};other.park.items=other.park.items||{};other.park.items[id]=(Number(other.park.items[id])||0)+1;saveProfile();localStorage.setItem(profileKey(receiver),JSON.stringify(other));parkSelected=null;renderPark();refreshProfileCards();toast('🎁 Đã tặng '+item.name+' cho '+receiver+'!');}
   const oldInventory=renderParkInventory;renderParkInventory=function(){oldInventory();ensureGiftUI();};
   /* 20 random vocabulary items = 3 tickets. Wrong answers can be retried; no partial ticket payout. */
   const quiz={items:[],pos:0,done:false};
@@ -651,4 +651,230 @@ canvas.addEventListener('pointerdown',ev=>{if(!running||paused||dragging)return;
   /* Make sure controls are present after every park render. */
   const renderWithGift=renderPark;renderPark=function(){renderWithGift();ensureGiftUI();};
 })();
-</script>\n</body></html>
+</script>\n
+<script id="ezg-v32-fixes">
+/* V32: vocabulary manager, robust plant recall, and UI cleanup. */
+(function(){
+  const OVERRIDE_KEY='ezg_vocab_overrides_v1';
+  let overrides={};
+  try{overrides=JSON.parse(localStorage.getItem(OVERRIDE_KEY)||'{}')||{};}catch(e){overrides={};}
+  const baseGetWords=getWords;
+  function keyOf(v){return String(v||'').trim().toLocaleLowerCase().replace(/\s+/g,' ');}
+  getWords=function(){
+    const list=baseGetWords().map(item=>{
+      const k=keyOf(item.w),ov=overrides[k];
+      return ov?{...item,...ov,_originalWord:item.w}:item;
+    });
+    return list;
+  };
+  getWordItem=function(word){return getWords().find(x=>keyOf(x.w)===keyOf(word));};
+
+  function persistOverrides(){
+    try{localStorage.setItem(OVERRIDE_KEY,JSON.stringify(overrides));return true;}
+    catch(e){toast('⚠ Bộ nhớ đã đầy. Hãy dùng ảnh nhỏ hơn hoặc MP3 ngắn hơn.');return false;}
+  }
+  function compressVocabImage(file){
+    return new Promise((resolve,reject)=>{
+      const reader=new FileReader();
+      reader.onerror=reject;
+      reader.onload=()=>{
+        const im=new Image(); im.onerror=reject;
+        im.onload=()=>{
+          const scale=Math.min(1,640/Math.max(im.width,im.height));
+          const c=document.createElement('canvas');
+          c.width=Math.max(1,Math.round(im.width*scale));
+          c.height=Math.max(1,Math.round(im.height*scale));
+          c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+          resolve(c.toDataURL('image/jpeg',.78));
+        };
+        im.src=reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  let selectedWordKey='';
+  let pendingVocabImage=null,pendingVocabAudio=null;
+  function ensureManager(){
+    let root=document.getElementById('vocabManager');
+    if(root)return root;
+    root=document.createElement('div');
+    root.id='vocabManager';
+    root.className='overlay';
+    root.style.cssText='display:none;z-index:130;';
+    root.innerHTML=`
+      <div class="panel popupPanel" style="max-width:680px;width:min(96vw,680px);max-height:90vh;overflow:auto">
+        <button type="button" class="popupX" id="vocabManagerClose">✕</button>
+        <h2>🛠 Quản lý từ vựng</h2>
+        <p id="vocabManagerCount">Chỉnh sửa từ, nghĩa, ảnh minh họa và audio.</p>
+        <input id="vocabManagerSearch" type="search" placeholder="🔍 Tìm từ tiếng Anh hoặc nghĩa tiếng Việt..." style="width:100%;box-sizing:border-box;margin:8px 0">
+        <select id="vocabManagerSelect" style="width:100%;margin:6px 0"></select>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left;margin-top:10px">
+          <label>Từ tiếng Anh<input id="vocabEditWord" type="text" style="width:100%;box-sizing:border-box"></label>
+          <label>Nghĩa tiếng Việt<input id="vocabEditMeaning" type="text" style="width:100%;box-sizing:border-box"></label>
+        </div>
+        <div style="text-align:left;margin-top:12px">
+          <b>Ảnh minh họa đáp án đúng</b>
+          <div id="vocabImagePreview" style="min-height:86px;display:flex;align-items:center;justify-content:center;margin:8px 0;background:#fff8e7;border-radius:12px;padding:8px">Chưa có ảnh riêng</div>
+          <input id="vocabImageFile" type="file" accept="image/png,image/jpeg,image/webp">
+          <button type="button" id="vocabImageClear">Xóa ảnh riêng</button>
+        </div>
+        <div style="text-align:left;margin-top:12px">
+          <b>Audio MP3</b>
+          <p id="vocabAudioStatus" style="margin:5px 0">Chưa có audio riêng.</p>
+          <input id="vocabAudioFile" type="file" accept="audio/mpeg,.mp3">
+          <button type="button" id="vocabAudioPreview">▶ Nghe thử</button>
+          <button type="button" id="vocabAudioClear">Xóa audio riêng</button>
+        </div>
+        <p id="vocabManagerStatus" aria-live="polite" style="white-space:pre-line"></p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px">
+          <button type="button" id="vocabManagerSave">💾 Lưu thay đổi</button>
+          <button type="button" id="vocabManagerCloseBottom">Đóng</button>
+        </div>
+      </div>`;
+    document.body.appendChild(root);
+    root.querySelector('#vocabManagerClose').onclick=closeManager;
+    root.querySelector('#vocabManagerCloseBottom').onclick=closeManager;
+    root.querySelector('#vocabManagerSearch').oninput=populateSelect;
+    root.querySelector('#vocabManagerSelect').onchange=()=>loadSelected();
+    root.querySelector('#vocabImageFile').onchange=async e=>{
+      const f=e.target.files&&e.target.files[0]; if(!f)return;
+      if(!/^image\/(png|jpeg|webp)$/.test(f.type)){status('Chỉ hỗ trợ PNG, JPG hoặc WEBP.');return;}
+      try{pendingVocabImage=await compressVocabImage(f);showImagePreview(pendingVocabImage);}catch(_){status('Không đọc được ảnh.');}
+    };
+    root.querySelector('#vocabAudioFile').onchange=async e=>{
+      const f=e.target.files&&e.target.files[0]; if(!f)return;
+      if(!/\.mp3$/i.test(f.name)||f.size>1500000){status('Chọn file MP3 tối đa 1,5 MB để tránh đầy bộ nhớ.');return;}
+      try{pendingVocabAudio=await fileAsDataURL(f);root.querySelector('#vocabAudioStatus').textContent='Đã chọn: '+f.name+' ('+Math.round(f.size/1024)+' KB)';}catch(_){status('Không đọc được MP3.');}
+    };
+    root.querySelector('#vocabImageClear').onclick=()=>{pendingVocabImage='';showImagePreview('');};
+    root.querySelector('#vocabAudioClear').onclick=()=>{pendingVocabAudio='';root.querySelector('#vocabAudioStatus').textContent='Audio sẽ dùng giọng đọc mặc định.';};
+    root.querySelector('#vocabAudioPreview').onclick=()=>playSelectedAudio();
+    root.querySelector('#vocabManagerSave').onclick=saveSelectedWord;
+    return root;
+  }
+  function status(msg){const el=document.getElementById('vocabManagerStatus');if(el)el.textContent=msg;}
+  function showImagePreview(data){
+    const box=document.getElementById('vocabImagePreview');if(!box)return;
+    box.innerHTML='';
+    if(data){const im=document.createElement('img');im.src=data;im.alt='Ảnh minh họa';im.style.cssText='max-width:150px;max-height:110px;object-fit:contain';box.appendChild(im);}
+    else box.textContent='Chưa có ảnh riêng · game sẽ dùng hình mặc định';
+  }
+  function populateSelect(){
+    const root=ensureManager(),sel=root.querySelector('#vocabManagerSelect');
+    const q=keyOf(root.querySelector('#vocabManagerSearch').value);
+    const words=getWords().filter(w=>!q||keyOf(w.w+' '+(w.v||'')).includes(q));
+    sel.innerHTML='';
+    words.forEach(w=>{const o=document.createElement('option');o.value=keyOf(w._originalWord||w.w);o.textContent=w.w+' — '+(w.v||'');sel.appendChild(o);});
+    if(!words.length){selectedWordKey='';loadSelected();return;}
+    if(!words.some(w=>keyOf(w._originalWord||w.w)===selectedWordKey))selectedWordKey=keyOf(words[0]._originalWord||words[0].w);
+    sel.value=selectedWordKey;loadSelected();
+    root.querySelector('#vocabManagerCount').textContent='Có '+getWords().length+' từ trong kho. Chỉnh sửa không xóa tiến trình học.';
+  }
+  function loadSelected(){
+    const root=ensureManager(),sel=root.querySelector('#vocabManagerSelect');
+    selectedWordKey=sel.value||selectedWordKey;
+    const item=getWords().find(w=>keyOf(w._originalWord||w.w)===selectedWordKey);
+    const word=root.querySelector('#vocabEditWord'),meaning=root.querySelector('#vocabEditMeaning');
+    const imageFile=root.querySelector('#vocabImageFile'),audioFile=root.querySelector('#vocabAudioFile');
+    imageFile.value='';audioFile.value='';pendingVocabImage=null;pendingVocabAudio=null;
+    if(!item){word.value='';meaning.value='';showImagePreview('');root.querySelector('#vocabAudioStatus').textContent='';return;}
+    word.value=item.w;meaning.value=item.v||'';
+    const img=optionImageFor(item.w,item.a||0);
+    showImagePreview(img);
+    root.querySelector('#vocabAudioStatus').textContent=item.audio?'Đã có audio riêng.':'Đang dùng giọng đọc mặc định.';
+    status('');
+  }
+  async function playSelectedAudio(){
+    const item=getWords().find(w=>keyOf(w._originalWord||w.w)===selectedWordKey);
+    if(!item)return;
+    const data=pendingVocabAudio!==null?pendingVocabAudio:item.audio;
+    if(data){try{const a=new Audio(data);a.play().catch(()=>speakWord(.78,item.w));}catch(_){speakWord(.78,item.w);}}
+    else speakWord(.78,item.w);
+  }
+  function fileAsDataURL(file){
+    return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});
+  }
+  function saveSelectedWord(){
+    const root=ensureManager();
+    const old=getWords().find(w=>keyOf(w._originalWord||w.w)===selectedWordKey);
+    if(!old){status('Không tìm thấy từ cần chỉnh sửa.');return;}
+    const newWord=root.querySelector('#vocabEditWord').value.trim();
+    const meaning=root.querySelector('#vocabEditMeaning').value.trim();
+    if(!newWord||!meaning){status('Vui lòng nhập đủ từ tiếng Anh và nghĩa tiếng Việt.');return;}
+    const oldName=old.w,oldKey=keyOf(old._originalWord||old.w),newKey=keyOf(newWord);
+    const collision=getWords().some(w=>keyOf(w.w)===newKey&&keyOf(w._originalWord||w.w)!==oldKey);
+    if(collision){status('Từ này đã tồn tại trong kho. Hãy dùng một từ khác.');return;}
+    const wasShared=sharedWords.some(w=>keyOf(w.w)===keyOf(old._originalWord||old.w));
+    if(wasShared){
+      const target=sharedWords.find(w=>keyOf(w.w)===keyOf(old._originalWord||old.w));
+      target.w=newWord;target.v=meaning;
+      if(pendingVocabAudio!==null)target.audio=pendingVocabAudio;
+      if(!saveSharedWords())return;
+    }else{
+      const next={...(overrides[oldKey]||{}),w:newWord,v:meaning};
+      if(pendingVocabAudio!==null)next.audio=pendingVocabAudio;
+      overrides[oldKey]=next;
+      if(!persistOverrides())return;
+    }
+    if(oldName!==newWord){
+      const stats=profileData.wordStats||{};
+      if(stats[oldName]&&!stats[newWord])stats[newWord]=stats[oldName];
+      delete stats[oldName];profileData.wordStats=stats;saveProfile();
+      if(answerImageMap[keyOf(oldName)]){answerImageMap[keyOf(newWord)]=answerImageMap[keyOf(oldName)];delete answerImageMap[keyOf(oldName)];}
+    }
+    if(pendingVocabImage!==null){
+      const key=keyOf(newWord),map=answerImageMap[key]||{};
+      if(pendingVocabImage)map[old.a||0]=pendingVocabImage;else delete map[old.a||0];
+      if(Object.keys(map).length)answerImageMap[key]=map;else delete answerImageMap[key];
+    }
+    if(pendingVocabAudio==='') {
+      if(wasShared){const target=sharedWords.find(w=>keyOf(w.w)===newKey);if(target)delete target.audio;saveSharedWords();}
+      else {overrides[oldKey]={...(overrides[oldKey]||{}),audio:null};persistOverrides();}
+    }
+    if(!saveAnswerImageMap()){status('Không lưu được ảnh. Các nội dung chữ/audio đã lưu.');}
+    status('✓ Đã lưu từ vựng. Nội dung mới sẽ được dùng trong màn chơi và bài kiểm tra kiếm vé.');
+    selectedWordKey=oldKey;
+    populateSelect();
+  }
+  function openManager(){
+    if(!profile){toast('Hãy chọn hồ sơ trước nhé!');return;}
+    const wasPaused=paused;if(running)paused=true;
+    const root=ensureManager();root.style.display='flex';
+    root.dataset.wasPaused=wasPaused?'1':'0';
+    root.querySelector('#vocabManagerSearch').value='';
+    selectedWordKey='';
+    populateSelect();
+  }
+  function closeManager(){
+    const root=document.getElementById('vocabManager');if(!root)return;
+    root.style.display='none';
+    if(running&&root.dataset.wasPaused!=='1'){paused=false;last=performance.now();scheduleLoop();}
+  }
+  window.openVocabManager=openManager;
+  // Add a clearly named entry point beside the existing vocabulary library.
+  const lib=document.getElementById('libraryScreen');
+  if(lib){
+    const heading=lib.querySelector('h2');
+    const btn=document.createElement('button');btn.type='button';btn.textContent='🛠 Quản lý từ vựng';
+    btn.style.margin='6px';btn.onclick=openManager;
+    heading.insertAdjacentElement('afterend',btn);
+  }
+  // Fix recall: only restart the animation loop if the game was actually active.
+  const oldRecall=window.recallSelectedPlant;
+  window.recallSelectedPlant=function(){
+    const wasActive=running&&!paused&&!gameOver;
+    if(typeof oldRecall==='function')oldRecall();
+    if(wasActive){
+      paused=false;
+      const screen=document.getElementById('pauseScreen');if(screen)screen.style.display='none';
+      last=performance.now();
+      if(!rafId)scheduleLoop();
+    }
+  };
+  // The sidebar category caption is intentionally absent; keep the plant cards themselves.
+  const title=document.querySelector('#seedSidebar .seedTitle');if(title)title.remove();
+  const recallTitle=document.getElementById('plantRecallName');if(recallTitle&&recallTitle.textContent==='Cây phòng thủ')recallTitle.textContent='';
+})();
+</script>
+
+</body></html>
