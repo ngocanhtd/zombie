@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>English Zombie Garden – PWA V31</title>
+<title>English Zombie Garden – PWA V35</title>
 <style>
 :root{--ink:#263a2a;--cream:#fff4d8;--green:#3f8b4d;--gold:#ffd65a}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;min-height:100%;overflow:hidden;overscroll-behavior:none;background:#17251c;color:var(--ink);font-family:Trebuchet MS,system-ui,sans-serif;touch-action:manipulation}
@@ -139,14 +139,56 @@ main{gap:8px;align-items:stretch}
 #ticketQuizOverlay .ticketQuizProgress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#7ecb67,#b6e879)}
 @media(max-width:600px){#parkEditPrompt{top:6px;padding:6px 8px}#parkEditPrompt button{min-height:44px;font-size:15px}#ticketQuizOverlay .ticketQuizCard{padding:12px}#ticketQuizOverlay .ticketQuizAnswers button{min-height:64px;font-size:15px}}
 </style>
+<style id="ezg-v33-layout">
+/* V33: swap the plant bar and the top menu area. */
+header{height:auto;min-height:64px;flex-wrap:wrap;gap:6px;padding:6px 8px}
+#seedBank{order:20;flex:1 1 100%;justify-content:flex-start;overflow-x:auto;padding:2px 0}
+#seedSidebar{width:100%;flex:0 0 100%;min-height:0;max-height:58px;overflow:visible;display:flex;flex-direction:row;align-items:center;justify-content:center;background:linear-gradient(#fff4c9,#e7c77c);border:2px solid #8c6336;border-radius:10px;padding:4px;box-shadow:none}
+#seedSidebar #seedBank{display:none}
+#seedSidebar .v33-menu{display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%}
+main{flex-direction:column;padding:5px;gap:4px}
+#gameWrap{width:100%;min-height:0}
+#parkScreen .collectionPanel{max-height:100%;height:100%;overflow:hidden;display:flex;flex-direction:column;gap:3px;padding:9px 12px}
+#parkScreen h2{font-size:clamp(16px,2.3vh,21px);margin:0 0 2px}
+#parkScreen p{margin:2px 0;font-size:11px}
+#parkScreen h3{font-size:13px;margin:3px 0 1px}
+#parkScreen .parkBoard{flex:0 0 clamp(105px,22vh,190px);height:clamp(105px,22vh,190px);min-height:0;margin:3px 0}
+#parkScreen .parkFilters{gap:4px;margin:2px 0}
+#parkScreen .parkFilters button{font-size:10px;padding:5px 7px}
+#parkScreen .collectionGrid{display:flex;overflow-x:auto;overflow-y:hidden;gap:6px;margin:2px 0;min-height:0;padding:2px}
+#parkScreen .collectCard,#parkScreen .shopItem{flex:0 0 92px;min-height:70px;padding:4px;gap:2px}
+#parkScreen .collectCard .cardIcon,#parkScreen .shopItem .shopIcon{font-size:22px}
+#parkScreen .collectCard b,#parkScreen .shopItem b{font-size:9px}
+#parkScreen .collectionHint{font-size:9px}
+#parkScreen .popupX{right:5px;top:4px;min-width:32px;min-height:32px;font-size:18px}
+@media(max-height:650px){#parkScreen .collectionPanel{padding:6px 9px}#parkScreen .parkBoard{flex-basis:18vh;height:18vh}#parkScreen .collectionGrid{max-height:80px}}
+</style>
+
+<style id="ezg-v34-layout-fix">
+/* Correct V33 relocation: horizontal seed bank in header, menu in original sidebar. */
+header{height:64px;min-height:64px;max-height:64px;flex:0 0 64px;flex-wrap:nowrap;align-items:center;gap:8px;overflow:hidden}
+#sunBox{flex:0 0 auto}
+header #seedBank{order:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:5px;flex:1 1 auto;width:auto;min-width:0;height:52px;overflow-x:auto;overflow-y:hidden;padding:2px 3px}
+header #seedBank .seed{width:auto;min-width:48px;max-width:76px;height:48px;min-height:48px;flex:1 0 48px;flex-direction:row;gap:0;font-size:clamp(20px,2.4vw,29px)}
+header #seedBank .seed img{width:34px;height:34px;object-fit:contain}
+header #seedBank .seed small{position:absolute;bottom:1px;right:3px;font-size:9px}
+main{flex:1;min-height:0;display:flex;flex-direction:row;align-items:stretch;gap:5px;padding:5px}
+#seedSidebar{order:0;width:132px;min-width:132px;max-width:132px;flex:0 0 132px;max-height:none;height:100%;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:6px;background:linear-gradient(#fff4c9,#e7c77c);border:2px solid #8c6336;border-radius:10px}
+#seedSidebar .v33-menu{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;flex-wrap:nowrap;gap:7px;width:100%}
+#seedSidebar .v33-menu button{width:100%;min-height:38px;padding:6px 5px;font-size:11px;white-space:normal}
+#gameWrap{order:1;flex:1 1 auto;width:auto;min-width:0;height:100%;min-height:0}
+@media(max-width:760px){#seedSidebar{width:104px;min-width:104px;max-width:104px;flex-basis:104px;padding:4px}#seedSidebar .v33-menu{gap:4px}#seedSidebar .v33-menu button{font-size:10px;min-height:34px;padding:4px 3px}header #seedBank .seed{min-width:42px;flex-basis:42px;height:44px;min-height:44px}header #seedBank .seed img{width:29px;height:29px}}
+@media(max-height:520px){header{height:54px;min-height:54px;max-height:54px;flex-basis:54px}#seedSidebar .v33-menu{gap:3px}#seedSidebar .v33-menu button{min-height:30px;padding:3px;font-size:9px}}
+</style>
+
 </head>
 <body>
 <div id="app">
 <header>
-  <div id="sunBox">☀ <b id="sun">150</b></div>
+  <div id="sunBox">☀ <b id="sun">150</b></div><div id="stageChip"></div>
  <button id="dailyTopBtn" onclick="openDailyMissions()">🎯 Nhiệm vụ</button><button id="playerTopBtn" onclick="backToWelcome()">👤 Đổi bé</button><button id="collectionBtn" onclick="openPark()">🎡 Khu vui chơi</button><button id="soundToggle" onclick="toggleSfx()" title="Bật/tắt hiệu ứng âm thanh">🔊 Âm thanh</button><button id="libraryBtn" onclick="openLibrary()">📚 Từ vựng</button><button id="importBtn" onclick="openImporter()">＋ Nhập từ</button><button id="pause" title="Tạm dừng">Ⅱ</button>
 </header>
-<main><aside id="seedSidebar"><div id="seedBank"></div></aside><div id="gameWrap"><canvas id="field"></canvas><div id="toast"></div><div id="dragGhost"></div><div id="plantRecallPanel"><b id="plantRecallName"></b><span>Đã chọn cây này.</span><div><button onclick="recallSelectedPlant()">↩ Thu hồi về kho</button><button onclick="closePlantRecall()">Đóng</button></div></div>
+<main><aside id="seedSidebar"><div id="seedBank"></div></aside><div id="gameWrap"><canvas id="field"></canvas><div id="toast"></div><div id="dragGhost"></div>
  <div class="overlay" id="welcome"><div class="panel"><h1>🌻 English Zombie Garden</h1><p>Chọn người chơi để bắt đầu khu vườn!</p><div class="profile"><button onclick="startGame('Bé 5 tuổi')">🐻 Bé 5 tuổi<small class="profileStats" id="stats5"></small></button><button onclick="startGame('Bé 6 tuổi')">🦊 Bé 6 tuổi<small class="profileStats" id="stats6"></small></button></div><p class="saveNote">🔒 Tiến trình của mỗi bé được lưu riêng trên thiết bị này.</p><div class="backupTools"><button onclick="downloadFullBackup()">💾 Sao lưu dữ liệu</button><button onclick="document.getElementById('backupFileInput').click()">📂 Khôi phục dữ liệu</button><input id="backupFileInput" type="file" accept="application/json,.json" style="display:none" onchange="restoreFullBackup(event)"><small>Sao lưu cả hai hồ sơ và kho từ vựng vào một file JSON. Nên lưu file dự phòng sau khi thêm từ mới hoặc hoàn thành nhiều màn.</small></div><p><small>Kéo thẻ cây lên ô đất để trồng. Bé 5 tuổi có ít hình lựa chọn và zombie chậm hơn; bé 6 tuổi có thêm thử thách. Game tự điều chỉnh theo kết quả của từng bé.</small></p></div></div>
  <div class="overlay" id="worldMapScreen" style="display:none"><div class="panel popupPanel"><button class="popupX" onclick="backToWelcome()">✕</button><h2>🗺️ Hành trình 50 màn</h2><p class="worldIntro" id="worldMapSummary">Hoàn thành từng màn để mở khóa chặng tiếp theo!</p><div class="worldGrid" id="worldGrid"></div><button onclick="openDailyMissions()">🎯 Nhiệm vụ hôm nay</button> <button onclick="backToWelcome()">Đổi người chơi</button></div></div>
  <div class="overlay" id="dailyMissionScreen" style="display:none;z-index:25"><div class="panel popupPanel"><button class="popupX" onclick="closeDailyMissions()">✕</button><h2>🎯 Nhiệm vụ hôm nay</h2><p id="dailyMissionSummary" class="worldIntro"></p><div id="dailyMissionList" class="missionGrid"></div><button onclick="closeDailyMissions()">Đóng</button></div></div>
@@ -159,22 +201,26 @@ main{gap:8px;align-items:stretch}
  <div class="overlay" id="defeatScreen" style="display:none;z-index:40"><div class="panel popupPanel"><button class="popupX" onclick="openWorldMapFromGame()">✕</button><h1>🧟 Khu vườn bị zombie tràn vào!</h1><p id="defeatText">Zombie đã đi đến cuối đường. Bé thử chiến thuật khác nhé!</p><button onclick="retryAfterDefeat()">🔄 Chơi lại màn này</button> <button onclick="openWorldMapFromGame()">🗺️ Chọn màn khác</button></div></div>
  <div class="overlay" id="endScreen" style="display:none"><div class="panel popupPanel"><button class="popupX" onclick="openWorldMapFromGame()">✕</button><h1 id="endTitle">🌻 Hoàn thành!</h1><p id="endText"></p><button id="nextLevelBtn" onclick="selectNextLevel()">▶ Màn tiếp theo</button> <button onclick="openPark()">🎡 Xây khu vui chơi</button> <button onclick="openWorldMapFromGame()">🗺️ Chọn màn</button></div></div>
 </div></main>
-<div id="bottom">V31 · 50 màn · 2 hồ sơ riêng · Chỉnh sửa khu vui chơi · Kiếm vé</div>
+<div id="bottom">V33 · 50 màn · 2 hồ sơ riêng · Chỉnh sửa khu vui chơi · Kiếm vé</div>
 </div>
 <script>
 const canvas=document.getElementById('field'),ctx=canvas.getContext('2d'),wrap=document.getElementById('gameWrap');
 const ROWS=5,COLS=9;
 const PLANTS=[
  {id:'pea',name:'Peashooter',icon:'🌱',cost:100,rate:1.35,damage:20},
- {id:'sun',name:'Sunflower',icon:'🌻',cost:50,hp:1,rate:0},
- {id:'boom',name:'Cherry Bomb',icon:'🍒',cost:150,rate:0},
- {id:'nut',name:'Wall-nut',icon:'🥜',cost:75,rate:0},
- {id:'mine',name:'Potato Mine',icon:'🥔',cost:75,rate:0,damage:260},
+ {id:'sun',name:'Sunflower',icon:'🌻',cost:50,hp:100,rate:0},
+ {id:'boom',name:'Cherry Bomb',icon:'🍒',cost:150,rate:0,damage:230},
  {id:'frost',name:'Snow Pea',icon:'❄️',cost:125,rate:1.6,damage:28},
- {id:'chomp',name:'Chomper',icon:'🌷',cost:150,rate:1.9,damage:42},
- {id:'repeater',name:'Repeater',icon:'🌿',cost:200,rate:1.1,damage:17}
+ {id:'chomp',name:'Chomper',icon:'🌷',cost:150,rate:1.9,damage:55},
+ {id:'squash',name:'Squash',icon:'🟩',cost:125,rate:0,damage:300},
+ {id:'three',name:'Threepeater',icon:'🌿',cost:250,rate:1.55,damage:20},
+ {id:'cabbage',name:'Cabbage-pult',icon:'🥬',cost:100,rate:1.8,damage:35},
+ {id:'kernel',name:'Kernel-pult',icon:'🌽',cost:125,rate:2.0,damage:30},
+ {id:'melon',name:'Melon-pult',icon:'🍉',cost:300,rate:2.6,damage:95},
+ {id:'gatling',name:'Gatling Pea',icon:'🌱',cost:350,rate:1.5,damage:18}
  ];
-const TOWER_IMAGE_FILES={pea:'peashooter.png',sun:'sunflower.png',boom:'cherry_bomb.png',nut:'wall_nut.png',mine:'potato_mine.png',frost:'snow_pea.png',chomp:'chomper.png',repeater:'repeater.png'};
+const PLANT_STATS={pea:[1.4,20],frost:[1.5,20],three:[1.5,20],gatling:[1.6,20],cabbage:[2.4,35],kernel:[2.4,20],melon:[3,80]};PLANTS.forEach(p=>{if(PLANT_STATS[p.id])[p.rate,p.damage]=PLANT_STATS[p.id]});
+const TOWER_IMAGE_FILES={pea:'peashooter.png',sun:'sunflower.png',boom:'cherry_bomb.png',frost:'snow_pea.png',chomp:'chomper.png',squash:'squash.png',three:'threepeater.png',cabbage:'cabbage_pult.png',kernel:'kernel_pult.png',melon:'melon_pult.png',gatling:'gatling_pea.png'};
 const towerImages={};
 
 const WORDS=[
@@ -299,10 +345,12 @@ window.addEventListener('beforeunload',saveProfile);document.addEventListener('v
 window.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(document.getElementById('shopPreview').style.display!=='none'){closeShopPreview();return;}if(document.getElementById('dailyMissionScreen').style.display!=='none'){closeDailyMissions();return;}if(document.getElementById('parkScreen').style.display!=='none'){closePark();return;}if(document.getElementById('libraryScreen').style.display!=='none'){closeLibrary();return;}if(document.getElementById('importScreen').style.display!=='none'){closeImporter();return;}}});
 
 migrateOldWords();
-function resize(){let r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=Math.max(1,r.width);H=Math.max(1,r.height);canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);cellW=W/COLS;cellH=H/ROWS;draw()}
+function resize(){let r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=Math.max(1,r.width);H=Math.max(1,r.height);canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);cellW=W/COLS;cellH=H/ROWS;plants.forEach(p=>{if(!p.jump){p.x=(p.col+.5)*cellW;p.y=(p.row+.5)*cellH}});draw()}
 window.addEventListener('resize',resize);if(window.visualViewport)window.visualViewport.addEventListener('resize',resize);
-function buildBank(){let b=document.getElementById('seedBank');b.innerHTML='';PLANTS.forEach(p=>{let e=document.createElement('div');e.className='seed';e.id='seed-'+p.id;e.innerHTML=(towerImages[p.id]?'<img src="'+towerImages[p.id].src+'" alt="">':'<span>'+p.icon+'</span>')+'<small>☀ '+p.cost+'</small>';e.title=p.name+' · '+p.cost+' Sun';e.addEventListener('pointerdown',ev=>beginDrag(ev,p));e.addEventListener('click',()=>{if(!running||paused)return;selected=p;updateBank()});b.appendChild(e)});updateBank()}
-function updateBank(){PLANTS.forEach(p=>{let e=document.getElementById('seed-'+p.id);if(!e)return;e.classList.toggle('locked',sun<p.cost);e.classList.toggle('selected',selected===p) });document.getElementById('sun').textContent=Math.floor(sun);if(activePlant&&document.getElementById('plantPanel').style.display!=='none')showPlantPanel(activePlant)}
+let shovel=false;
+function updateStage(){let e=document.getElementById('stageChip');if(!e)return;let h='Màn '+currentLevel+' <i>'+[1,2,3,4].map(n=>'<u class="'+(n<=waveNumber?'on':'')+'"></u>').join('')+'</i> 🎟️ '+(Number(profileData.park?.tickets)||0);if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}}
+function buildBank(){let b=document.getElementById('seedBank');b.innerHTML='';PLANTS.forEach(p=>{let e=document.createElement('div');e.className='seed';e.id='seed-'+p.id;e.innerHTML=(towerImages[p.id]?'<img src="'+towerImages[p.id].src+'" alt="">':'<span>'+p.icon+'</span>')+'<small>☀ '+p.cost+'</small>';e.title=p.name+' · '+p.cost+' Sun';e.addEventListener('pointerdown',ev=>{shovel=false;updateBank();beginDrag(ev,p)});e.addEventListener('click',()=>{if(!running||paused)return;shovel=false;selected=p;updateBank()});b.appendChild(e)});let sv=document.createElement('div');sv.className='seed';sv.id='shovelTool';sv.title='Xẻng: thu hồi cây';sv.innerHTML='<span>⛏️</span><small>Xẻng</small>';sv.innerHTML='<svg viewBox="0 0 32 32" width="30" height="30"><path d="M11 4h10M16 4v15" stroke="#7a4a22" stroke-width="3.5" stroke-linecap="round"/><path d="M9 18h14v5q-2 6-7 8-5-2-7-8z" fill="#aab7bd" stroke="#55656d" stroke-width="2"/></svg><small>Xẻng</small>';sv.onclick=()=>{shovel=!shovel;selected=null;updateBank()};b.appendChild(sv);updateBank()}
+function updateBank(){document.getElementById('shovelTool')?.classList.toggle('selected',shovel);updateStage();PLANTS.forEach(p=>{let e=document.getElementById('seed-'+p.id);if(!e)return;e.classList.toggle('locked',sun<p.cost);e.classList.toggle('selected',selected===p) });document.getElementById('sun').textContent=Math.floor(sun);if(activePlant&&document.getElementById('plantPanel').style.display!=='none')showPlantPanel(activePlant)}
 function startGame(who){if(running){running=false;if(rafId)cancelAnimationFrame(rafId);rafId=0;}profile=who;profileData=loadProfile(who);migrateOldWords();currentLevel=1;score=0;wordIndex=profileData.questionsAnswered||0;document.getElementById('welcome').style.display='none';showWorldMap();}
 function showWorldMap(){if(!profile)return;profileData=loadProfile(profile);renderWorldMap();document.getElementById('worldMapScreen').style.display='flex';document.getElementById('welcome').style.display='none';document.getElementById('endScreen').style.display='none';document.getElementById('pauseScreen').style.display='none';}
 function renderWorldMap(){let lp=profileData.levelProgress||{unlocked:1,completed:[]};let adapt=getAdaptiveSettings();let support=adapt.age5?'2–3 hình, nhịp chậm và thời gian nghe dài hơn':'3–4 hình, thử thách tăng dần';document.getElementById('worldMapSummary').textContent=profile+' · Đã mở '+lp.unlocked+'/50 màn · Hoàn thành '+lp.completed.length+'/50 · Hỗ trợ: '+support;let grid=document.getElementById('worldGrid');grid.innerHTML='';for(let i=1;i<=50;i++){let unlocked=i<=lp.unlocked,done=lp.completed.includes(i);let card=document.createElement('div');card.className='worldCard'+(unlocked?'':' locked');let icon=document.createElement('div');icon.className='worldIcon';icon.textContent=done?'⭐':(unlocked?'🌱':'🔒');let name=document.createElement('div');name.className='worldName';name.textContent='Màn '+i;let topic=document.createElement('div');topic.className='worldTopic';topic.textContent=done?'Đã hoàn thành':(unlocked?'Sẵn sàng thử thách':'Chưa mở khóa');let progress=document.createElement('div');progress.className='worldProgress';progress.textContent=done?'🏆 Đã qua':(unlocked?'▶ Có thể chơi':'🔒');let btn=document.createElement('button');btn.textContent=unlocked?(done?'Chơi lại':'Vào màn'):'Chưa mở';btn.disabled=!unlocked;btn.onclick=()=>selectWorld(i);card.append(icon,name,topic,progress,btn);grid.appendChild(card)}}
@@ -312,8 +360,8 @@ function openWorldMapFromGame(){if(running){running=false;if(rafId)cancelAnimati
 function selectNextLevel(){if(currentLevel>=50){toast('🎉 Bé đã hoàn thành cả 50 màn!');return;}let next=currentLevel+1;profileData=loadProfile(profile);if(next>(profileData.levelProgress?.unlocked||1)){toast('Bạn cần hoàn thành màn hiện tại trước nhé!');return;}selectWorld(next);}
 function advanceWorldProgress(){let lp=profileData.levelProgress||(profileData.levelProgress={unlocked:1,completed:[]});let before=lp.unlocked;if(!lp.completed.includes(currentLevel))lp.completed.push(currentLevel);lp.unlocked=Math.max(lp.unlocked,Math.min(50,currentLevel+1));saveProfile();return lp.unlocked>before;}
 function scheduleLoop(){if(!rafId&&running)rafId=requestAnimationFrame(t=>{rafId=0;loop(t)})}
-function restartGame(){closePlantPanel();gameOver=false;if(rafId)cancelAnimationFrame(rafId);rafId=0;activePlant=null;plants=[];zombies=[];shots=[];mowers=Array(ROWS).fill(true);mowerX=Array(ROWS).fill(-1);sunOrbs=[];sun=150;spawnClock=2;elapsed=0;score=0;spawned=0;waveNumber=0;waveQueue=[];waveSpawnClock=0;waveBetween=false;waveBanner=0;quizClock=getAdaptiveSettings().timer;paused=false;running=true;document.getElementById('pauseScreen').style.display='none';document.getElementById('endScreen').style.display='none';document.getElementById('defeatScreen').style.display='none';document.getElementById('quiz').style.display='none';selected=null;updateBank();last=performance.now();askQuiz('start');toast('🌱 Trả lời câu hỏi để bắt đầu bảo vệ khu vườn nhé!')}
-function toast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';el.style.animation='none';void el.offsetWidth;el.style.animation='toastPop .28s cubic-bezier(.2,1.5,.4,1)';toastTimer=2.2}
+function restartGame(){closePlantPanel();gameOver=false;if(rafId)cancelAnimationFrame(rafId);rafId=0;activePlant=null;plants=[];zombies=[];shots=[];mowers=Array(ROWS).fill(true);mowerX=Array(ROWS).fill(-1);sunOrbs=[];sun=150;spawnClock=2;elapsed=0;score=0;spawned=0;waveNumber=0;waveQueue=[];waveSpawnClock=0;waveBetween=false;waveBanner=0;quizClock=getAdaptiveSettings().timer;paused=false;running=true;document.getElementById('pauseScreen').style.display='none';document.getElementById('endScreen').style.display='none';document.getElementById('defeatScreen').style.display='none';document.getElementById('quiz').style.display='none';selected=null;shovel=false;updateBank();last=performance.now();askQuiz('start');toast('🌱 Trả lời câu hỏi để bắt đầu bảo vệ khu vườn nhé!')}
+function toast(t){if(!['parkScreen','libraryScreen','importScreen','zombieImageManager','worldMapScreen'].some(i=>{const o=document.getElementById(i);return o&&o.style.display&&o.style.display!=='none'}))return;let el=document.getElementById('toast');if(el.parentNode!==document.body)document.body.appendChild(el);setTimeout(()=>el.style.display='none',2200);el.textContent=t;el.style.display='block';el.style.animation='none';void el.offsetWidth;el.style.animation='toastPop .28s cubic-bezier(.2,1.5,.4,1)';toastTimer=2.2}
 function toggleSfx(){sfxEnabled=!sfxEnabled;try{localStorage.setItem('ezg_sfx_v1',sfxEnabled?'on':'off')}catch(e){}updateSfxButton();if(sfxEnabled)playSfx('success')}
 function updateSfxButton(){let b=document.getElementById('soundToggle');if(b){b.textContent=sfxEnabled?'🔊 Âm thanh':'🔇 Tắt âm';b.setAttribute('aria-pressed',String(sfxEnabled));}}
 function playSfx(kind='tap'){if(!sfxEnabled)return;try{let AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!audioCtx)audioCtx=new AC();if(audioCtx.state==='suspended')audioCtx.resume();let now=audioCtx.currentTime,seq=kind==='win'?[523,659,784,1047]:kind==='hit'?[180,130]:kind==='plant'?[440,660]:kind==='wave'?[330,440,550]:kind==='success'?[660,880]:[420];seq.forEach((f,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=kind==='hit'?'triangle':'sine';o.frequency.setValueAtTime(f,now+i*.075);g.gain.setValueAtTime(.0001,now+i*.075);g.gain.exponentialRampToValueAtTime(kind==='hit'?.045:.035,now+i*.075+.012);g.gain.exponentialRampToValueAtTime(.0001,now+i*.075+.13);o.connect(g);g.connect(audioCtx.destination);o.start(now+i*.075);o.stop(now+i*.075+.14)});}catch(e){}}
@@ -323,8 +371,8 @@ function moveGhost(ev){if(!dragging)return;let r=wrap.getBoundingClientRect(),g=
 function clearDragListeners(){window.removeEventListener('pointermove',moveGhost);window.removeEventListener('pointerup',endDrag);window.removeEventListener('pointercancel',cancelDrag);window.removeEventListener('blur',cancelDrag)}
 function cancelDrag(){clearDragListeners();dragging=null;let ghost=document.getElementById('dragGhost');if(ghost)ghost.style.display='none'}
 function endDrag(ev){clearDragListeners();let p=dragging;dragging=null;document.getElementById('dragGhost').style.display='none';if(!p||!ev||ev.type!=='pointerup')return;let r=canvas.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top,c=Math.floor(x/cellW),row=Math.floor(y/cellH);if(c>=0&&c<COLS&&row>=0&&row<ROWS&&y>=0&&y<H)plantAt(row,c,p)}
-function plantAt(row,col,p){if(sun<p.cost||plants.some(a=>a.row===row&&a.col===col))return;sun-=p.cost;let planted={type:p,row,col,x:(col+.5)*cellW,y:(row+.5)*cellH,hp:p.id==='nut'?360:100,maxHp:p.id==='nut'?360:100,fire:0,shine:0,drop:0.34,age:0,skillFlash:0,level:getPlantLevel(p.id)};plants.push(planted);addMissionProgress('plant');updateBank();burst(planted.x,planted.y,'#baff83',12);playSfx('plant');toast('🌱 Đã trồng '+p.name+'!') }
-canvas.addEventListener('pointerdown',ev=>{if(!running||paused||dragging)return;let r=canvas.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top,c=Math.floor(x/cellW),row=Math.floor(y/cellH);if(c<0||c>=COLS||row<0||row>=ROWS)return;let onPlant=plants.find(a=>a.row===row&&a.col===c);if(onPlant){return}if(selected)plantAt(row,c,selected)});
+function plantAt(row,col,p){if(sun<p.cost||plants.some(a=>a.row===row&&a.col===col))return;sun-=p.cost;let planted={paid:p.cost,type:p,row,col,x:(col+.5)*cellW,y:(row+.5)*cellH,hp:p.id==='nut'?360:100,maxHp:p.id==='nut'?360:100,fire:0,shine:0,drop:0.34,age:0,skillFlash:0,level:getPlantLevel(p.id)};plants.push(planted);addMissionProgress('plant');updateBank();burst(planted.x,planted.y,'#baff83',12);playSfx('plant');toast('🌱 Đã trồng '+p.name+'!') }
+canvas.addEventListener('pointerdown',ev=>{if(running&&shovel){let r=canvas.getBoundingClientRect(),c=Math.floor((ev.clientX-r.left)/cellW),row=Math.floor((ev.clientY-r.top)/cellH),p=plants.find(a=>a.row===row&&a.col===c);if(p&&!p.jump){plants.splice(plants.indexOf(p),1);sun+=p.paid??p.type.cost;shovel=false;playSfx('plant');updateBank();draw()}return}if(!running||paused||dragging)return;let r=canvas.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top,c=Math.floor(x/cellW),row=Math.floor(y/cellH);if(c<0||c>=COLS||row<0||row>=ROWS)return;let onPlant=plants.find(a=>a.row===row&&a.col===c);if(onPlant){return}if(selected)plantAt(row,c,selected)});
 function zombieKindForWave(wave,index){
  if(currentLevel%10===0&&wave===4)return index===1?'boss':(index===0?'guard':'runner');
  if(wave===1)return 'basic';
@@ -434,17 +482,50 @@ function endGameDefeat(){if(gameOver)return;gameOver=true;running=false;paused=f
 function retryAfterDefeat(){document.getElementById('defeatScreen').style.display='none';restartGame();}
 function closeStartQuiz(){if(!quizOpen)return;document.getElementById('quiz').style.display='none';quizOpen=false;paused=false;quizClock=0;last=performance.now();scheduleLoop();}
 function loop(now){if(!running)return;if(paused){last=now;draw();scheduleLoop();return}let dt=Math.min((now-last)/1000,.05);last=now;animTime+=dt;elapsed+=dt;updateWaves(dt);update(dt);draw();if(gameOver)return;if(zombies.length===0&&waveNumber===4&&waveQueue.length===0&&!waveBetween){addMissionProgress('win');running=false;profileData.wins=(profileData.wins||0)+1;profileData.bestScore=Math.max(profileData.bestScore||0,score);let lpBefore=profileData.levelProgress||(profileData.levelProgress={unlocked:1,completed:[]});let firstClear=!lpBefore.completed.includes(currentLevel);let unlocked=advanceWorldProgress();let parkReward=awardParkItem();let parkData=profileData.park||(profileData.park={items:{},placed:[],capacity:30,tickets:0,milestones:[]});parkData.tickets=(Number(parkData.tickets)||0)+5+(firstClear?5:0);let milestoneReward=null;if(firstClear&&currentLevel%5===0&&!parkData.milestones.includes(currentLevel)){parkData.milestones.push(currentLevel);parkData.tickets+=15;milestoneReward=awardParkItem();}saveProfile();refreshProfileCards();document.getElementById('endTitle').textContent='🏆 Hoàn thành màn '+currentLevel+'!';let nextBtn=document.getElementById('nextLevelBtn');nextBtn.style.display=currentLevel>=50?'none':'';document.getElementById('endText').textContent=profile+' đã vượt qua màn '+currentLevel+'/50 và trả lời đúng '+score+' từ. 🎁 Nhận '+parkReward.icon+' '+parkReward.name+(parkReward.duplicate?' (vật phẩm trùng)':'')+'. 🎟️ +'+(5+(firstClear?5:0)+(milestoneReward?15:0))+' vé vui chơi'+(milestoneReward?' và quà mốc: '+milestoneReward.icon+' '+milestoneReward.name:'')+'. '+(unlocked?'🎉 Màn '+Math.min(50,currentLevel+1)+' đã được mở khóa! ':'🎉 Bé đã hoàn thành cả 50 màn! ')+ 'Sun còn lại: '+Math.floor(sun);document.getElementById('endScreen').style.display='flex';playSfx('win');for(let i=0;i<5;i++)burst(W*(.18+i*.16),H*.3,['#ffe36a','#fff4c2','#a9ee83'][i%3],16);return}scheduleLoop()}
+function hurtZombie(z,d){z.hp-=d;z.hit=.2;if(z.hp<=0&&!z.dead)z.dead=.42}
+const alive=z=>!z.dead&&z.hp>0;
+function frontZombie(row,from){return zombies.filter(z=>alive(z)&&z.row===row&&z.x>=from&&z.x<=W+20).sort((a,b)=>a.x-b.x)[0]}
+function firePea(p,row,dmg){shots.push({kind:p.type.id,row,x:p.x+14,y:p.y-12,damage:dmg,speed:280})}
+function updatePlant(p,dt){
+ const id=p.type.id,lv=p.level||0,dmg=p.type.damage*(1+lv*.2);p.age+=dt;p.drop=Math.max(0,p.drop-dt);p.fire-=dt;if(p.shine>0)p.shine-=dt;
+ if(id==='sun'){if(p.sunIn===undefined)p.sunIn=5;p.sunIn-=dt;if(p.sunIn<=0){p.sunIn=8;sun+=25+lv*8;p.shine=.55;sunOrbs.push({x:p.x,y:p.y-25,life:.7})}return}
+ if(id==='boom'){if(p.age>=.8){zombies.filter(z=>alive(z)&&Math.abs(z.row-p.row)<=1&&Math.abs(z.x-p.x)<=cellW*1.5).forEach(z=>hurtZombie(z,1800));p.hp=0;burst(p.x,p.y,'#ff6b54',45);burst(p.x,p.y,'#ffd84d',25);playSfx('hit')}return}
+ if(id==='chomp'){if(p.fire<=0){const z=frontZombie(p.row,p.x-cellW*.3);if(z&&z.x-p.x<cellW*1.4){if(z.kind==='boss'||z.kind==='giant')hurtZombie(z,300);else{z.hp=0;z.dead=.01}burst(z.x,p.y,'#d6f5a0',14);playSfx('hit');p.fire=12/(1+lv*.08)}}return}
+ if(id==='squash'){if(!p.jump){const z=zombies.find(z=>alive(z)&&z.row===p.row&&z.x-p.x>-cellW*.6&&z.x-p.x<cellW*1.4);if(z)p.jump={t:0,from:(p.col+.5)*cellW,target:z,to:z.x};return}
+  const j=p.jump;j.t+=dt;if(alive(j.target))j.to=j.target.x;const k=Math.min(1,j.t/.65);p.x=j.from+(j.to-j.from)*k;p.y=(p.row+.5)*cellH-Math.sin(k*Math.PI)*cellH*.9;
+  if(k>=1){zombies.filter(z=>alive(z)&&z.row===p.row&&Math.abs(z.x-p.x)<cellW*.65).forEach(z=>hurtZombie(z,1800));p.hp=0;burst(p.x,p.y,'#9acb42',30);playSfx('hit')}return}
+ if(p.burst>0){p.burstIn-=dt;if(p.burstIn<=0){firePea(p,p.row,dmg);p.burst--;p.burstIn=.11}}
+ if(!PLANT_STATS[id]||p.fire>0)return;
+ const lanes=(id==='three'?[p.row-1,p.row,p.row+1]:[p.row]).filter(r=>r>=0&&r<ROWS);
+ const target=lanes.map(r=>frontZombie(r,p.x)).find(Boolean);if(!target)return;
+ p.fire=p.type.rate/(1+lv*.08);
+ if(id==='cabbage'||id==='kernel'||id==='melon'){const kind=id==='kernel'&&Math.random()<.25?'butter':id;shots.push({kind,row:p.row,lob:true,t:0,sx:p.x,sy:p.y-22,x:p.x,y:p.y-22,tx:target.x,target,damage:kind==='butter'?dmg*2:dmg})}
+ else if(id==='gatling'){firePea(p,p.row,dmg);p.burst=3;p.burstIn=.11}
+ else lanes.forEach(r=>firePea(p,r,dmg));
+}
+function impact(s,z){
+ if(z){hurtZombie(z,s.damage);if(s.kind==='frost')z.slowUntil=animTime+3;if(s.kind==='butter')z.stunUntil=animTime+3}
+ if(s.kind==='melon'){zombies.filter(t=>t!==z&&alive(t)&&Math.abs(t.row-s.row)<=1&&Math.abs(t.x-s.x)<=cellW).forEach(t=>hurtZombie(t,s.damage*.5));burst(s.x,s.y,'#ef5263',18);burst(s.x,s.y,'#4f9e3c',10)}
+ else if(z)burst(s.x,s.y,s.kind==='frost'?'#b9f4ff':s.kind==='butter'?'#ffe14d':'#a9ee83',6);
+ if(z||s.kind==='melon')playSfx('hit');s.dead=true;
+}
+function updateShots(dt){shots.forEach(s=>{
+ const ly=s.row*cellH+cellH*.44;
+ if(s.lob){s.t+=dt/.9;if(alive(s.target))s.tx=s.target.x;const k=Math.min(1,s.t);s.x=s.sx+(s.tx-s.sx)*k;s.y=s.sy+(ly-s.sy)*k-Math.sin(k*Math.PI)*cellH*1.1;if(k>=1)impact(s,alive(s.target)?s.target:zombies.find(z=>alive(z)&&z.row===s.row&&Math.abs(z.x-s.x)<cellW*.6));return}
+ const z=frontZombie(s.row,s.x-18);s.x+=s.speed*dt;s.y+=(ly-s.y)*Math.min(1,dt*9);if(z&&z.x-s.x<=14)impact(s,z)});
+ shots=shots.filter(s=>!s.dead&&s.x<W+30)}
+function drawShot(s){ctx.save();ctx.translate(s.x,s.y);ctx.lineWidth=2;const R=Math.min(1,cellH/75);ctx.scale(R,R);const dot=(r,f,st)=>{ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fillStyle=f;ctx.fill();ctx.strokeStyle=st;ctx.stroke()};
+ if(s.kind==='melon'){ctx.rotate(s.t*5);ctx.beginPath();ctx.ellipse(0,0,17,13,0,0,7);ctx.fillStyle='#3f9137';ctx.fill();ctx.strokeStyle='#1f5420';ctx.lineWidth=3;for(const a of[-8,0,8]){ctx.moveTo(a,-11);ctx.quadraticCurveTo(a+4,0,a,11)}ctx.stroke()}
+ else if(s.kind==='cabbage'){ctx.rotate(s.t*7);dot(11,'#a6d96a','#4d8a34');ctx.beginPath();ctx.arc(-3,0,7,-1,2);ctx.stroke()}
+ else if(s.kind==='butter'){ctx.rotate(s.t*4);ctx.fillStyle='#ffe14d';ctx.strokeStyle='#b8860b';ctx.fillRect(-10,-7,20,14);ctx.strokeRect(-10,-7,20,14)}
+ else if(s.kind==='kernel')dot(6,'#f6c52f','#9b6a10');
+ else if(s.kind==='frost')dot(7,'#b5f6ff','#3a93b0');else dot(7,'#5fc43c','#2c6b20');ctx.restore()}
 function update(dt){
  sun+=dt*2.2;
- plants.forEach(p=>{p.age+=dt;p.drop=Math.max(0,p.drop-dt);p.fire-=dt;if(p.skillFlash>0)p.skillFlash=Math.max(0,p.skillFlash-dt);if(p.type.id==='sun'&&Math.random()<dt*.22){sun+=25+(p.level||0)*8;p.shine=.55;sunOrbs.push({x:p.x,y:p.y-25,life:.7})}if(p.shine>0)p.shine-=dt;
-  if(['pea','frost','repeater'].includes(p.type.id)&&p.fire<=0){let targets=zombies.filter(z=>!z.dead&&z.row===p.row&&z.x>p.x);if(targets.length){let n=p.type.id==='repeater'?2:1;for(let k=0;k<n;k++)shots.push({row:p.row,x:p.x+12,y:p.y-8,damage:p.type.damage*(1+(p.level||0)*.2),speed:260,kind:p.type.id,wiggle:Math.random()*6});p.fire=p.type.rate/(1+(p.level||0)*.08)}}
-  if(p.type.id==='mine'&&p.age>=2.5&&p.fire<=0){let near=zombies.filter(z=>!z.dead&&z.row===p.row&&Math.abs(z.x-p.x)<cellW*.8);if(near.length){near.forEach(z=>{z.hp-=p.type.damage;z.hit=.25;if(z.hp<=0)z.dead=.42});p.hp=0;burst(p.x,p.y,'#f6d45a',24);playSfx('hit');toast('💥 Potato Mine phát nổ!');}}
-  if(p.type.id==='boom'&&p.fire<=0){let near=zombies.filter(z=>!z.dead&&Math.hypot(z.x-p.x,(z.row-p.row)*cellH)<cellW*1.7);if(near.length){near.forEach(z=>{z.hp-=230;z.hit=.3;if(z.hp<=0)z.dead=.42});p.hp=0;burst(p.x,p.y,'#ff6b54',30);playSfx('hit');toast('🍒 Cherry Bomb nổ tung!');}}
-  if(p.type.id==='chomp'&&p.fire<=0){let z=zombies.find(z=>!z.dead&&z.row===p.row&&Math.abs(z.x-p.x)<cellW*.65);if(z){z.hp-=55*(1+(p.level||0)*.2);z.hit=.18;burst(z.x,z.row*cellH+cellH*.48,'#d6f5a0',7);if(z.hp<=0)z.dead=.42;p.fire=1.9/(1+(p.level||0)*.08)}}
- });
+ plants.forEach(p=>updatePlant(p,dt));
  plants=plants.filter(p=>p.hp>0);
- shots.forEach(s=>{let z=zombies.filter(z=>!z.dead&&z.row===s.row&&z.x>=s.x).sort((a,b)=>a.x-b.x)[0];s.x+=s.speed*dt;if(z&&Math.abs(z.x-s.x)<18){z.hp-=s.damage;z.hit=.2;s.dead=true;burst(z.x,z.row*cellH+cellH*.48,s.kind==='frost'?'#b9f4ff':s.kind==='flame'?'#ff9a43':'#fff0a0',z.hp<=0?13:5);playSfx('hit');if(z.hp<=0)z.dead=.42}});shots=shots.filter(s=>!s.dead&&s.x<W+20);
- zombies.forEach(z=>{z.walk+=dt*5;if(z.hit>0)z.hit-=dt;if(z.dead){z.dead-=dt;return}if(mowerX[z.row]>=0)return;let target=plants.filter(p=>p.row===z.row).sort((a,b)=>b.col-a.col).find(p=>z.x<=p.x+cellW*.28&&z.x>=p.x-cellW*.32);if(target){z.x=Math.max(z.x,target.x+cellW*.18);z.attack=(z.attack||0)+dt;if(z.attack>=.8){z.attack-=.8;target.hp-=18;target.hurt=.22;burst(target.x+10,target.y,'#7fbf4a',6);playSfx('hit')}if(target.hp<=0){plants=plants.filter(p=>p!==target);if(activePlant===target)activePlant=null;burst(target.x,target.y,'#a36a38',14);playSfx('hit');toast('🧟 Zombie đã phá hủy '+target.type.name+'!')}return;}z.x-=z.speed*dt;if(z.x<18&&mowers[z.row]){mowers[z.row]=false;mowerX[z.row]=0;playSfx('wave');toast('🚜 Máy cắt cỏ hàng '+(z.row+1)+' đang lao tới!')}if(z.x<-12&&!mowers[z.row]&&mowerX[z.row]<0)endGameDefeat();});
+ updateShots(dt);
+ zombies.forEach(z=>{z.walk+=dt*5;if(z.hit>0)z.hit-=dt;if(z.dead){z.dead-=dt;return}if(mowerX[z.row]>=0)return;if(z.stunUntil>animTime)return;let target=plants.filter(p=>p.row===z.row&&!p.jump).sort((a,b)=>b.col-a.col).find(p=>z.x<=p.x+cellW*.28&&z.x>=p.x-cellW*.32);if(target){z.x=Math.max(z.x,target.x+cellW*.18);z.attack=(z.attack||0)+dt*(z.slowUntil>animTime?.5:1);if(z.attack>=.8){z.attack-=.8;target.hp-=18;target.hurt=.22;burst(target.x+10,target.y,'#7fbf4a',6);playSfx('hit')}if(target.hp<=0){plants=plants.filter(p=>p!==target);if(activePlant===target)activePlant=null;burst(target.x,target.y,'#a36a38',14);playSfx('hit');toast('🧟 Zombie đã phá hủy '+target.type.name+'!')}return;}z.x-=(z.slowUntil>animTime?z.speed*.48:z.speed)*(z.stunUntil>animTime?0:dt);if(z.x<18&&mowers[z.row]){mowers[z.row]=false;mowerX[z.row]=0;playSfx('wave');toast('🚜 Máy cắt cỏ hàng '+(z.row+1)+' đang lao tới!')}if(z.x<-12&&!mowers[z.row]&&mowerX[z.row]<0)endGameDefeat();});
  for(let r=0;r<ROWS;r++)if(mowerX[r]>=0){mowerX[r]+=dt*520;zombies.forEach(z=>{if(!z.dead&&z.row===r&&Math.abs(z.x-mowerX[r])<35){z.dead=.35;z.hp=0}});if(mowerX[r]>W+60)mowerX[r]=-1}
  zombies=zombies.filter(z=>z.dead>0||z.hp>0&&z.x>-30);zombies.forEach(z=>{if(z.dead>0)z.dead=Math.max(0,z.dead-dt)});zombies=zombies.filter(z=>z.hp>0||z.dead>0);
  fxParticles.forEach(f=>{f.life-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=150*dt;f.vx*=Math.pow(.12,dt)});fxParticles=fxParticles.filter(f=>f.life>0);sunOrbs.forEach(o=>{o.life-=dt;o.x+=(W*.12-o.x)*dt*2.7;o.y+=(-24-o.y)*dt*2.7});sunOrbs=sunOrbs.filter(o=>o.life>0);updateBank()
@@ -459,6 +540,9 @@ function drawPlant(p){
  ctx.strokeStyle='#397b3d';ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,18);ctx.quadraticCurveTo(-3,-2,0,-18);ctx.stroke();
  leaf(-12,8,12,6,-.45,'#55a94b');leaf(13,3,12,6,.55,'#6cbd50');
  const id=p.type.id;
+ const glyph={squash:'🥒',cabbage:'🥬',kernel:'🌽',melon:'🍉'}[id];
+ if(glyph){ctx.font='36px serif';ctx.textAlign='center';ctx.fillText(glyph,0,-8);ctx.restore();return}
+ if(id==='three'||id==='gatling'){for(const [hx,hy] of id==='three'?[[-14,-14],[12,-14],[-1,-31]]:[[0,-20]]){ctx.beginPath();ctx.arc(hx,hy,id==='three'?11:17,0,7);ctx.fillStyle='#4a9e4c';ctx.fill();ctx.strokeStyle='#285b32';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#1d3a1f';ctx.beginPath();ctx.arc(hx+(id==='three'?6:11),hy,4,0,7);ctx.fill();ctx.fillRect(hx-4,hy-5,3,4)}if(id==='gatling'){ctx.fillStyle='#55604a';ctx.fillRect(-17,-40,34,9);ctx.fillStyle='#222';for(const dy of[-27,-21,-15,-9])ctx.fillRect(15,dy,10,4)}ctx.restore();return}
  if(id==='sun'){
   for(let i=0;i<12;i++){let a=i*Math.PI/6;ctx.save();ctx.rotate(a);ctx.beginPath();ctx.ellipse(0,-23,6,11,0,0,Math.PI*2);ctx.fillStyle='#ffca38';ctx.fill();ctx.strokeStyle='#bd7c21';ctx.lineWidth=1.4;ctx.stroke();ctx.restore()}
   ctx.beginPath();ctx.arc(0,-23,14,0,Math.PI*2);ctx.fillStyle='#704522';ctx.fill();ctx.strokeStyle='#3d2b20';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-5,-26,4,0,Math.PI*2);ctx.arc(5,-26,4,0,Math.PI*2);ctx.fill();ctx.fillStyle='#273b27';ctx.beginPath();ctx.arc(-4,-26,2,0,Math.PI*2);ctx.arc(6,-26,2,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(0,-19,5,.15,Math.PI-.15);ctx.strokeStyle='#34251a';ctx.lineWidth=2;ctx.stroke();
@@ -502,12 +586,12 @@ function draw(){
   if(mowers[r]&&mowerX[r]<0){ctx.font=`${Math.min(25,cellH*.34)}px serif`;ctx.textAlign='center';ctx.fillText('🚜',cellW*.45,r*cellH+cellH*.67)}if(mowerX[r]>=0){ctx.font=`${Math.min(29,cellH*.38)}px serif`;ctx.textAlign='center';ctx.fillText('🚜',mowerX[r],r*cellH+cellH*.67)}
  }
  plants.forEach(p=>{drawPlant(p);if(p.hp<p.maxHp){ctx.save();ctx.fillStyle='#493c2c';ctx.fillRect(p.x-17,p.y+29,34,4);ctx.fillStyle='#e35b45';ctx.fillRect(p.x-17,p.y+29,34*Math.max(0,p.hp/p.maxHp),4);ctx.restore()}if(p.level>0){ctx.save();ctx.fillStyle='#fff0a1';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText('★'.repeat(p.level),p.x,p.y+31);ctx.restore()}if(p===activePlant){ctx.save();ctx.strokeStyle='#fff5a1';ctx.lineWidth=3;ctx.setLineDash([5,4]);ctx.beginPath();ctx.ellipse(p.x,p.y+10,cellW*.34,cellH*.36,0,0,Math.PI*2);ctx.stroke();ctx.restore()}if(p.shieldUntil>animTime){ctx.save();ctx.strokeStyle='#6ed9ff';ctx.lineWidth=5;ctx.globalAlpha=.8;ctx.beginPath();ctx.ellipse(p.x,p.y+4,34,34,0,0,Math.PI*2);ctx.stroke();ctx.restore()}if(p.skillFlash>0){ctx.save();ctx.globalAlpha=p.skillFlash/.8;ctx.strokeStyle='#ffe36a';ctx.lineWidth=5;ctx.beginPath();ctx.arc(p.x,p.y-18,28+(0.8-p.skillFlash)*22,0,Math.PI*2);ctx.stroke();ctx.restore()}});
- shots.forEach(s=>{ctx.save();ctx.shadowColor=s.kind==='flame'?'#ff7a24':'#fff';ctx.shadowBlur=8;ctx.beginPath();ctx.fillStyle=s.kind==='flame'?'#ff762e':s.kind==='frost'?'#b5f6ff':s.kind==='star'?'#ffe17a':'#4cae39';ctx.arc(s.x,s.y,s.kind==='repeater'?7:6,0,Math.PI*2);ctx.fill();ctx.restore()});
+ shots.forEach(drawShot);
  fxParticles.forEach(f=>{ctx.save();ctx.globalAlpha=Math.max(0,f.life/f.max);ctx.fillStyle=f.color;ctx.shadowColor=f.color;ctx.shadowBlur=8;ctx.beginPath();ctx.arc(f.x,f.y,f.size*Math.max(.3,f.life/f.max),0,Math.PI*2);ctx.fill();ctx.restore()});
  sunOrbs.forEach(o=>{ctx.save();ctx.globalAlpha=Math.min(1,o.life*2);ctx.shadowColor='#fff2a0';ctx.shadowBlur=13;ctx.fillStyle='#ffd84d';ctx.beginPath();ctx.arc(o.x,o.y-18*(.7-o.life),9,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff5bd';ctx.lineWidth=2;ctx.stroke();ctx.restore()});
  zombies.forEach(z=>{drawZombie(z);if(z.hp>0&&!z.dead){let yy=z.row*cellH+5;rounded(z.x-19,yy,38,6,3,'#4b3b2d');rounded(z.x-18,yy+1,36*Math.max(0,z.hp/z.max),4,2,'#e65b42')}});
- ctx.fillStyle='#fff7d5';ctx.font='bold 13px system-ui';ctx.textAlign='left';ctx.fillText('ĐỢT '+Math.max(1,waveNumber)+'/4  ·  Còn '+zombies.filter(z=>z.hp>0&&!z.dead).length+' zombie',10,H-9);
- if(waveBanner>0){ctx.save();ctx.globalAlpha=Math.min(1,waveBanner);rounded(W*.5-145,12,290,38,12,'#fff0b9','#8b5428');ctx.fillStyle='#6c3e20';ctx.font='900 17px system-ui';ctx.textAlign='center';ctx.fillText(waveNumber===4&&currentLevel%10===0?'👑 TRÙM MỐC '+currentLevel+'!':'⚠️ ĐỢT '+waveNumber+' / 4',W*.5,37);ctx.restore();}
+ zombies.forEach(z=>{if(!alive(z))return;const y=z.row*cellH+cellH*.5;if(z.slowUntil>animTime){ctx.fillStyle='#7fd8ff55';ctx.beginPath();ctx.ellipse(z.x,y,cellW*.22,cellH*.38,0,0,7);ctx.fill()}if(z.stunUntil>animTime){ctx.fillStyle='#ffe14d';ctx.fillRect(z.x-13,y-cellH*.36,26,11)}});
+ plants.forEach(p=>{if(p.type.id==='chomp'&&p.fire>0){ctx.font='15px serif';ctx.textAlign='center';ctx.fillText('💤',p.x+18,p.y-cellH*.25)}if(p.type.id==='boom'){ctx.strokeStyle='#ff5a3c';ctx.lineWidth=4;ctx.beginPath();ctx.arc(p.x,p.y,12+p.age*30,0,7);ctx.stroke()}});
 }
 document.getElementById('pause').onclick=()=>{if(!running)return;paused=true;document.getElementById('pauseScreen').style.display='flex'};
 function resumeGame(){paused=false;document.getElementById('pauseScreen').style.display='none';last=performance.now();scheduleLoop()}
@@ -607,11 +691,6 @@ askQuiz=function(purpose){if(purpose!=='start'||!running)return;if(!startQueue){
 /* Normalize coordinates from the current board rectangle, not viewport or cached pixel values. */
 const baseRender=renderPark;renderPark=function(){baseRender();let p=profileData.park;if(p&&Array.isArray(p.placed)){p.placed.forEach(o=>{if(o){o.x=Math.max(1,Math.min(99,Number(o.x)||50));o.y=Math.max(2,Math.min(99,Number(o.y)||50))}})}};
 })();
-/* Tap a planted defense to select it, then return it to the seed bank with full Sun refund. */
-let recallTargetPlant=null;
-function closePlantRecall(){recallTargetPlant=null;activePlant=null;document.getElementById('plantRecallPanel').style.display='none';draw()}
-function recallSelectedPlant(){if(!recallTargetPlant)return;let i=plants.indexOf(recallTargetPlant);if(i<0){closePlantRecall();return}let p=plants[i];plants.splice(i,1);sun+=Number(p.type.cost)||0;selected=null;closePlantRecall();updateBank();draw();toast('↩ Đã thu hồi '+p.type.name+' về kho và hoàn lại '+p.type.cost+' Sun.');/* Thu hồi là thao tác quản lý cây, không được để game mắc ở trạng thái tạm dừng. */if(running&&!gameOver){paused=false;document.getElementById('pauseScreen').style.display='none';last=performance.now();scheduleLoop();}}
-canvas.addEventListener('pointerdown',ev=>{if(!running||paused||dragging)return;let r=canvas.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top,c=Math.floor(x/Math.max(1,cellW)),row=Math.floor(y/Math.max(1,cellH));let found=plants.find(a=>a.row===row&&a.col===c);if(found){ev.preventDefault();recallTargetPlant=found;activePlant=found;document.getElementById('plantRecallName').textContent=found.type.icon+' '+found.type.name;document.getElementById('plantRecallPanel').style.display='block';draw()}else{closePlantRecall()}},true);
 </script>
 
 <script id="ezg-v31-features">
@@ -638,8 +717,8 @@ canvas.addEventListener('pointerdown',ev=>{if(!running||paused||dragging)return;
   board.addEventListener('pointerup',pointerEnd,true);board.addEventListener('pointercancel',pointerEnd,true);
   const oldRender=renderPark;renderPark=function(){oldRender();const objs=currentPark().placed||[];const cells=board.querySelectorAll('.parkCell.occupied');cells.forEach((cell,i)=>{const obj=objs[i];if(obj)cell.style.transform='translate(-50%,-100%) scale('+Math.max(.55,Math.min(2.5,Number(obj.scale)||1))+')';});const prompt=ensurePrompt();if(!state.editing&&state.selectedIndex<0)prompt.style.display='none';};
   /* Sibling gifting: create a copy for the other profile; the giver keeps the original. */
-  function ensureGiftUI(){let box=document.getElementById('parkGiftActions');if(!box){box=document.createElement('div');box.id='parkGiftActions';const inv=document.getElementById('parkInventory');inv.insertAdjacentElement('afterend',box);}box.innerHTML='<button type="button" id="giftParkItemBtn">🎁 Gửi bản sao vật phẩm cho bé kia</button><small id="giftParkHint">Chọn một món trong kho để gửi bản sao; bé vẫn giữ món gốc.</small>';box.querySelector('button').onclick=giftSelectedItem;return box;}
-  function giftSelectedItem(){const id=parkSelected;if(!id){toast('Bé hãy chọn một vật phẩm trong kho trước nhé!');return;}const own=currentPark(),count=Number(own.items[id])||0;if(count<1){toast('Vật phẩm này không còn trong kho để tặng.');return;}const receiver=profile==='Bé 5 tuổi'?'Bé 6 tuổi':'Bé 5 tuổi';const item=PARK_ITEMS.find(x=>x.id===id);if(!item)return;if(!window.confirm('Gửi bản sao '+item.name+' cho '+receiver+' nhé?'))return;const other=loadProfile(receiver);other.park=other.park||{items:{},placed:[],capacity:30,tickets:0,milestones:[]};other.park.items=other.park.items||{};other.park.items[id]=(Number(other.park.items[id])||0)+1;saveProfile();localStorage.setItem(profileKey(receiver),JSON.stringify(other));parkSelected=null;renderPark();refreshProfileCards();toast('🎁 Đã tặng '+item.name+' cho '+receiver+'!');}
+  function ensureGiftUI(){let box=document.getElementById('parkGiftActions');if(!box){box=document.createElement('div');box.id='parkGiftActions';const inv=document.getElementById('parkInventory');inv.insertAdjacentElement('afterend',box);}box.innerHTML='<label>Người nhận <select id="giftParkReceiver"><option value="Bé 5 tuổi">Bé 5 tuổi</option><option value="Bé 6 tuổi">Bé 6 tuổi</option></select></label><button type="button" id="giftParkItemBtn">🎁 Gửi bản sao vật phẩm</button><small id="giftParkHint">Chọn món trong kho và hồ sơ nhận; bé vẫn giữ món gốc.</small>';const sel=box.querySelector('#giftParkReceiver');sel.value=profile==='Bé 5 tuổi'?'Bé 6 tuổi':'Bé 5 tuổi';box.querySelector('button').onclick=giftSelectedItem;return box;}
+  function giftSelectedItem(){const id=parkSelected;if(!id){toast('Bé hãy chọn một vật phẩm trong kho trước nhé!');return;}const own=currentPark(),count=Number(own.items[id])||0;if(count<1){toast('Vật phẩm này không còn trong kho để tặng.');return;}const receiver=document.getElementById('giftParkReceiver')?.value;if(!receiver||receiver===profile){toast('Hãy chọn hồ sơ của bé còn lại nhé!');return;}const item=PARK_ITEMS.find(x=>x.id===id);if(!item)return;if(!window.confirm('Gửi bản sao '+item.name+' cho '+receiver+' nhé?'))return;const other=loadProfile(receiver);other.park=other.park||{items:{},placed:[],capacity:30,tickets:0,milestones:[]};other.park.items=other.park.items||{};other.park.items[id]=(Number(other.park.items[id])||0)+1;saveProfile();localStorage.setItem(profileKey(receiver),JSON.stringify(other));parkSelected=null;renderPark();refreshProfileCards();toast('🎁 Đã tặng '+item.name+' cho '+receiver+'!');}
   const oldInventory=renderParkInventory;renderParkInventory=function(){oldInventory();ensureGiftUI();};
   /* 20 random vocabulary items = 3 tickets. Wrong answers can be retried; no partial ticket payout. */
   const quiz={items:[],pos:0,done:false};
@@ -715,7 +794,7 @@ canvas.addEventListener('pointerdown',ev=>{if(!running||paused||dragging)return;
         <div style="text-align:left;margin-top:12px">
           <b>Ảnh minh họa đáp án đúng</b>
           <div id="vocabImagePreview" style="min-height:86px;display:flex;align-items:center;justify-content:center;margin:8px 0;background:#fff8e7;border-radius:12px;padding:8px">Chưa có ảnh riêng</div>
-          <input id="vocabImageFile" type="file" accept="image/png,image/jpeg,image/webp">
+          <input id="vocabImageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
           <button type="button" id="vocabImageClear">Xóa ảnh riêng</button>
         </div>
         <div style="text-align:left;margin-top:12px">
@@ -738,8 +817,8 @@ canvas.addEventListener('pointerdown',ev=>{if(!running||paused||dragging)return;
     root.querySelector('#vocabManagerSelect').onchange=()=>loadSelected();
     root.querySelector('#vocabImageFile').onchange=async e=>{
       const f=e.target.files&&e.target.files[0]; if(!f)return;
-      if(!/^image\/(png|jpeg|webp)$/.test(f.type)){status('Chỉ hỗ trợ PNG, JPG hoặc WEBP.');return;}
-      try{pendingVocabImage=await compressVocabImage(f);showImagePreview(pendingVocabImage);}catch(_){status('Không đọc được ảnh.');}
+      if(!/^image\/(png|jpeg|webp|gif)$/.test(f.type)){status('Chỉ hỗ trợ PNG, JPG, WEBP hoặc GIF.');return;}
+      try{pendingVocabImage=f.type==='image/gif'?await fileAsDataURL(f):await compressVocabImage(f);showImagePreview(pendingVocabImage);}catch(_){status('Không đọc được ảnh.');}
     };
     root.querySelector('#vocabAudioFile').onchange=async e=>{
       const f=e.target.files&&e.target.files[0]; if(!f)return;
@@ -877,73 +956,75 @@ canvas.addEventListener('pointerdown',ev=>{if(!running||paused||dragging)return;
 })();
 </script>
 
-</body></html>
 
-<script id="ezg-v33-zombie-image-editor">
-/* V33: custom images for every zombie type; saved locally on this device. */
+<script>
+/* V33 UI relocation and complete zombie image customization (including animated GIF). */
 (function(){
-  const STORE='ezg_zombie_custom_images_v1';
-  const TYPES=[
-    ['basic','Zombie thường'],['runner','Zombie chạy nhanh'],['cone','Zombie đội nón'],
-    ['guard','Zombie giáp'],['jumper','Zombie nhảy'],['giant','Zombie khổng lồ'],['boss','Zombie Boss']
-  ];
-  let images={};
-  try{images=JSON.parse(localStorage.getItem(STORE)||'{}')||{};}catch(e){images={};}
-  const loaded={};
-  function loadSaved(){Object.entries(images).forEach(([k,src])=>{if(!TYPES.some(t=>t[0]===k)||typeof src!=='string')return;const im=new Image();im.onload=()=>{loaded[k]=im;};im.src=src;});}
-  loadSaved();
-  const baseDrawZombie=window.drawZombie;
-  if(typeof baseDrawZombie==='function'){
-    window.drawZombie=function(z){
-      const im=loaded[z.kind];
-      if(!im||!im.complete||!im.naturalWidth)return baseDrawZombie(z);
-      const x=z.x,y=z.row*cellH+cellH*.57,scale=Math.min(1,cellH/80)*(z.scale||1);
-      const w=im.naturalWidth,h=im.naturalHeight,maxW=62,maxH=88,fit=Math.min(maxW/w,maxH/h,1.5);
-      const dw=w*fit,dh=h*fit;
-      ctx.save();ctx.translate(x+(z.hit>0?Math.sin(animTime*55)*3:0),y);
-      ctx.rotate(z.dead>0?-.45*(1-z.dead/.42):Math.sin(z.walk)*.025);
-      ctx.globalAlpha=z.dead>0?Math.max(0,z.dead/.42):1;ctx.scale(scale,scale);
-      ctx.drawImage(im,-dw/2,-dh+22,dw,dh);
-      ctx.restore();
-    };
-  }
-  function ensureEditor(){
-    let root=document.getElementById('zombieImageEditor');if(root)return root;
-    root=document.createElement('div');root.id='zombieImageEditor';
-    root.innerHTML=`<div class="zImgCard"><div class="zImgHead"><b>🧟 Chỉnh sửa ảnh Zombie</b><button type="button" id="zImgClose">✕</button></div><p class="zImgNote">Chọn từng loại Zombie để thay ảnh. Ảnh mới sẽ dùng ở mọi màn chơi có loại Zombie đó.</p><label for="zImgType">Loại Zombie</label><select id="zImgType"></select><label for="zImgFile">Chọn ảnh từ máy (PNG, JPG, WEBP)</label><input id="zImgFile" type="file" accept="image/png,image/jpeg,image/webp"><div class="zImgPreviewWrap"><span>Xem trước</span><img id="zImgPreview" alt="Xem trước ảnh Zombie"></div><div class="zImgActions"><button type="button" id="zImgSave" disabled>Lưu ảnh</button><button type="button" id="zImgReset">Khôi phục ảnh mặc định</button></div><p id="zImgStatus" aria-live="polite"></p></div>`;
-    document.body.appendChild(root);
-    const sel=root.querySelector('#zImgType');TYPES.forEach(([id,name])=>{const o=document.createElement('option');o.value=id;o.textContent=name;sel.appendChild(o);});
-    root.querySelector('#zImgClose').onclick=()=>root.style.display='none';
-    sel.onchange=()=>{pending=null;root.querySelector('#zImgFile').value='';root.querySelector('#zImgSave').disabled=true;showCurrent();};
-    root.querySelector('#zImgFile').onchange=async ev=>{
-      const file=ev.target.files&&ev.target.files[0];if(!file)return;
-      if(!/^image\/(png|jpeg|webp)$/.test(file.type)){status('Chỉ nhận ảnh PNG, JPG hoặc WEBP.');return;}
-      if(file.size>8*1024*1024){status('Ảnh quá lớn. Vui lòng chọn ảnh dưới 8 MB.');return;}
-      try{const data=await imageData(file);pending=data;root.querySelector('#zImgPreview').src=data;root.querySelector('#zImgSave').disabled=false;status('Đã xem trước. Nhấn “Lưu ảnh” để áp dụng.');}
-      catch(err){status('Không đọc được ảnh này. Hãy thử file khác.');}
-    };
-    root.querySelector('#zImgSave').onclick=()=>{
-      if(!pending)return;const id=sel.value;images[id]=pending;
-      try{localStorage.setItem(STORE,JSON.stringify(images));const im=new Image();im.onload=()=>{loaded[id]=im;if(typeof draw==='function')draw();};im.src=pending;status('Đã lưu ảnh '+label(id)+' và áp dụng trong game.');pending=null;root.querySelector('#zImgSave').disabled=true;}
-      catch(err){delete images[id];status('Không đủ bộ nhớ để lưu ảnh. Hãy chọn ảnh nhỏ hơn.');}
-    };
-    root.querySelector('#zImgReset').onclick=()=>{
-      const id=sel.value;if(!images[id]){status('Loại Zombie này đang dùng ảnh mặc định.');return;}
-      if(!confirm('Khôi phục ảnh mặc định cho '+label(id)+'?'))return;
-      delete images[id];try{localStorage.setItem(STORE,JSON.stringify(images));delete loaded[id];showCurrent();if(typeof draw==='function')draw();status('Đã khôi phục ảnh mặc định.');}
-      catch(err){status('Không thể cập nhật bộ nhớ.');}
-    };
-    function status(msg){root.querySelector('#zImgStatus').textContent=msg;}
-    function showCurrent(){const id=sel.value;root.querySelector('#zImgPreview').src=images[id]||'';root.querySelector('#zImgPreview').style.display=images[id]?'block':'none';status(images[id]?'Đang dùng ảnh tùy chỉnh.':'Đang dùng ảnh mặc định.');}
-    root._showCurrent=showCurrent;showCurrent();return root;
-  }
-  let pending=null;
-  function label(id){return TYPES.find(t=>t[0]===id)?.[1]||id;}
-  function imageData(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=reject;reader.onload=()=>{const im=new Image();im.onerror=reject;im.onload=()=>{const max=512,ratio=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*ratio));c.height=Math.max(1,Math.round(im.height*ratio));c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/png'));};im.src=reader.result;};reader.readAsDataURL(file);});}
-  function open(){const root=ensureEditor();root.style.display='flex';root._showCurrent();}
-  function addStyles(){if(document.getElementById('zImgStyles'))return;const st=document.createElement('style');st.id='zImgStyles';st.textContent=`#zombieImageEditor{display:none;position:fixed;inset:0;z-index:10050;background:#152019b8;align-items:center;justify-content:center;padding:16px;font:14px system-ui}#zombieImageEditor .zImgCard{background:#fffdf4;color:#26352a;border-radius:18px;padding:18px;width:min(440px,96vw);max-height:90vh;overflow:auto;box-shadow:0 12px 45px #0005}#zombieImageEditor .zImgHead{display:flex;justify-content:space-between;align-items:center;font-size:18px}#zombieImageEditor button,#zombieImageEditor select,#zombieImageEditor input{font:inherit}#zombieImageEditor button{border:0;border-radius:10px;padding:9px 12px;cursor:pointer;background:#e7f0df;color:#243a27}#zombieImageEditor label{display:block;font-weight:700;margin:12px 0 5px}#zombieImageEditor select,#zombieImageEditor input{width:100%;box-sizing:border-box;padding:9px;border:1px solid #cbd7c5;border-radius:9px;background:white}#zombieImageEditor .zImgNote{color:#59685a;font-size:13px}#zombieImageEditor .zImgPreviewWrap{margin:12px 0;padding:10px;border:1px dashed #b6c7ae;border-radius:12px;text-align:center;background:repeating-conic-gradient(#f1f3ed 0% 25%,#fff 0% 50%) 50%/18px 18px}#zombieImageEditor #zImgPreview{display:none;max-width:100%;max-height:190px;object-fit:contain;margin:8px auto}#zombieImageEditor .zImgActions{display:flex;gap:8px;flex-wrap:wrap}#zombieImageEditor #zImgSave{background:#397d45;color:white}#zombieImageEditor #zImgSave:disabled{opacity:.45;cursor:not-allowed}#zombieImageEditor #zImgStatus{min-height:20px;color:#365b3b;font-size:13px}`;document.head.appendChild(st);}
-  function addButton(){if(document.getElementById('openZombieImageEditor'))return;const b=document.createElement('button');b.id='openZombieImageEditor';b.type='button';b.textContent='🧟 Sửa ảnh Zombie';b.style.cssText='position:fixed;right:12px;bottom:12px;z-index:9000;border:0;border-radius:12px;padding:10px 13px;background:#365f3b;color:white;font:700 13px system-ui;box-shadow:0 3px 12px #0004;cursor:pointer';b.onclick=open;document.body.appendChild(b);}
-  addStyles();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addButton);else addButton();
+ const header=document.querySelector('header'),aside=document.getElementById('seedSidebar');
+ if(header&&aside){const bank=document.getElementById('seedBank');const menu=document.createElement('div');menu.className='v33-menu';menu.id='v33Menu';['dailyTopBtn','playerTopBtn','collectionBtn','soundToggle','libraryBtn','importBtn','pause'].forEach(id=>{const el=document.getElementById(id);if(el)menu.appendChild(el)});aside.innerHTML='';if(bank)aside.appendChild(bank);header.appendChild(menu);}
+ const root=document.createElement('div');root.id='zombieImageManager';root.style.cssText='display:none;position:fixed;inset:0;z-index:1200;background:#17251cdd;align-items:center;justify-content:center;padding:12px';root.innerHTML=`<div style="width:min(560px,96vw);max-height:92vh;overflow:auto;background:linear-gradient(#fff6d8,#f2d99c);border:4px solid #80552b;border-radius:18px;padding:15px;text-align:center;position:relative"><button id="zimClose" style="position:absolute;right:8px;top:8px">✕</button><h2>🧟 Thay ảnh Zombie</h2><p>Chọn loại zombie, tải ảnh PNG/JPG/WEBP/GIF rồi xem trước và lưu.</p><select id="zimKind" style="width:100%;padding:9px;margin:5px 0"><option value="basic">Zombie thường</option><option value="runner">Zombie chạy nhanh</option><option value="cone">Zombie đội nón</option><option value="guard">Zombie giáp</option><option value="jumper">Zombie nhảy</option><option value="giant">Zombie khổng lồ</option><option value="boss">Zombie Boss</option></select><input id="zimFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" style="width:100%;margin:8px 0"><div style="height:160px;background:#fff;border:2px dashed #b68b39;border-radius:12px;display:flex;align-items:center;justify-content:center"><img id="zimPreview" style="max-width:95%;max-height:150px;object-fit:contain" alt="Xem trước"></div><p id="zimStatus" style="font-size:12px"></p><button id="zimSave">💾 Lưu ảnh</button> <button id="zimReset">↩ Khôi phục mặc định</button></div>`;document.body.appendChild(root);
+ let pending='',previewUrl='';const file=root.querySelector('#zimFile'),img=root.querySelector('#zimPreview'),kind=root.querySelector('#zimKind'),status=root.querySelector('#zimStatus');
+ function images(){profileData.zombieImages=profileData.zombieImages||{};return profileData.zombieImages}
+ function open(){if(!profile){toast('Hãy chọn hồ sơ trước nhé!');return}root.style.display='flex';pending='';img.removeAttribute('src');file.value='';status.textContent='Ảnh tùy chỉnh được lưu riêng theo hồ sơ.';}
+ root.querySelector('#zimClose').onclick=()=>root.style.display='none';file.onchange=()=>{const f=file.files&&file.files[0];if(!f)return;if(!/^image\/(png|jpeg|webp|gif)$/.test(f.type)){status.textContent='Định dạng chưa được hỗ trợ.';return}if(f.size>4*1024*1024){status.textContent='Ảnh quá lớn. Vui lòng chọn ảnh dưới 4 MB.';return}const reader=new FileReader();reader.onload=()=>{pending=String(reader.result);img.src=pending;status.textContent='Đã tải ảnh. Kiểm tra rồi nhấn Lưu ảnh.'};reader.readAsDataURL(f)};
+ root.querySelector('#zimSave').onclick=()=>{if(!pending){status.textContent='Chọn ảnh trước nhé.';return}images()[kind.value]=pending;saveProfile();applyZombieImages();status.textContent='Đã lưu ảnh cho '+kind.options[kind.selectedIndex].text+'.';toast('🧟 Đã cập nhật ảnh zombie!')};
+ root.querySelector('#zimReset').onclick=()=>{delete images()[kind.value];saveProfile();applyZombieImages();pending='';img.removeAttribute('src');file.value='';status.textContent='Đã khôi phục ảnh mặc định.'};
+ function applyZombieImages(){zombies.forEach(z=>{z.customImage=images()[z.kind]||''})}
+ const originalDrawZombie=window.drawZombie;
+ if(typeof originalDrawZombie==='function')window.drawZombie=function(z){const src=images()[z.kind];if(!src)return originalDrawZombie(z);let cache=window.__ezgZombieImgs||(window.__ezgZombieImgs={});let im=cache[z.kind];if(!im||im.src!==src){im=new Image();im.src=src;cache[z.kind]=im}if(!im.complete||!im.naturalWidth)return originalDrawZombie(z);const x=z.x,y=z.row*cellH+cellH*.57,sc=Math.min(1,cellH/80)*(z.scale||1);ctx.save();ctx.globalAlpha=z.dead>0?Math.max(0,z.dead/.42):1;ctx.translate(x,y);ctx.rotate(z.dead>0?-.45*(1-z.dead/.42):Math.sin(z.walk)*.025);ctx.drawImage(im,-34*sc,-70*sc,68*sc,94*sc);ctx.restore()};
+ const btn=document.createElement('button');btn.id='zombieImageManagerBtn';btn.textContent='🧟 Ảnh Zombie';btn.onclick=open;const lib=document.getElementById('libraryBtn');if(lib)lib.insertAdjacentElement('afterend',btn);else header.appendChild(btn);
 })();
 </script>
 
+<style id="ezg-v35">
+#app header{height:auto;min-height:0;max-height:none;flex:0 0 auto;flex-wrap:wrap;overflow:visible;gap:6px;padding:5px 6px}
+#stageChip{font-weight:900;font-size:12px;color:#553d20;white-space:nowrap}#stageChip i{display:inline-flex;gap:2px}#stageChip u{width:11px;height:8px;border-radius:3px;background:#0002}#stageChip u.on{background:#d9532f}
+header .v33-menu{display:flex;flex-wrap:wrap;gap:5px;flex:1 1 300px;justify-content:flex-end}header .v33-menu button{min-height:36px;padding:5px 8px;font-size:11px;white-space:nowrap}
+#app #seedSidebar{width:122px;min-width:0;max-width:none;flex:0 0 122px;height:100%;max-height:none;padding:4px;overflow:hidden;display:block}
+#app #seedSidebar #seedBank{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,minmax(0,1fr));gap:4px;height:100%;width:100%}
+#app #seedSidebar .seed{width:auto;min-width:0;max-width:none;height:auto;min-height:0;max-height:76px;flex-direction:column;font-size:clamp(17px,3.5vh,28px);overflow:hidden}
+#app #seedSidebar .seed img{width:70%;height:60%;object-fit:contain}#app #seedSidebar .seed small{position:static;font-size:9px;line-height:1.1}#app #seedSidebar .seed svg{max-height:65%}
+#toast{position:fixed;z-index:1300;top:70px}
+@media(max-width:600px){#app #seedSidebar{width:96px;flex-basis:96px;padding:2px}header .v33-menu{justify-content:center;flex-basis:100%}header .v33-menu button{font-size:10px;padding:4px 6px}}
+@media(max-height:480px){header .v33-menu button{min-height:28px;font-size:9px;padding:2px 5px}#app #seedSidebar{width:150px;flex-basis:150px}#app #seedSidebar #seedBank{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,minmax(0,1fr))}#app #bottom{display:none}}
+/* park: full-screen garden with floating dock */
+#parkScreen{position:fixed;inset:0;padding:0;z-index:100}
+#app #parkScreen .collectionPanel{position:relative;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;display:block}
+#app #parkScreen #parkBoard{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;border:0;border-radius:0;box-shadow:none;background:url('images/park/background.svg') center/cover no-repeat,linear-gradient(#a9dcf5 0 22%,#9bd16a 22%,#6fb34a)}
+#parkHud{position:absolute;z-index:20;left:8px;right:56px;top:calc(6px + env(safe-area-inset-top,0px));display:flex;gap:6px;align-items:center;flex-wrap:wrap;pointer-events:none}
+#parkHud>*{background:#fff8e8e8;border-radius:12px;padding:3px 9px;margin:0!important}#app #parkScreen #parkHud h2{font-size:14px}#app #parkScreen #parkHud p{font-size:10px}
+#app #parkScreen .collectionPanel>.popupX{position:absolute;z-index:21;right:8px;top:calc(6px + env(safe-area-inset-top,0px));width:42px;height:42px}
+#parkDock{position:absolute;z-index:22;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom,0px));display:flex;gap:10px}
+#parkDock button{width:58px;height:54px;border-radius:18px;font-size:27px;padding:0}#parkDock button.on{outline:4px solid #fff}
+.parkSheet{position:absolute;z-index:21;left:6px;right:6px;margin:auto;max-width:620px;bottom:calc(70px + env(safe-area-inset-bottom,0px));background:#fff4d6f2;border:3px solid #8b6336;border-radius:16px;padding:6px;display:none}.parkSheet.open{display:block}
+#parkTiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:5px}
+.tile{position:relative}.tile>button{width:100%;min-height:68px;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:23px;line-height:1.15}.tile b,.tile small{font-size:9px;line-height:1.1}.tile .art{width:34px;height:34px}.tile .more{position:absolute;right:-2px;top:-4px;width:24px;min-height:24px;height:24px;font-size:15px;border-radius:50%}.tile.sel>button{outline:3px solid #3f95df}
+#parkMore .parkFilters{margin:4px 0}#parkMore .collectionGrid{display:none!important}
+#app #parkScreen #parkEditPrompt{top:60px}
+@media(max-height:480px){.tile>button{min-height:52px}.tile .art{width:24px;height:24px}}
+</style>
+<script id="ezg-v35-park">
+(function(){
+ const $=id=>document.getElementById(id),screen=$('parkScreen'),panel=screen.querySelector('.collectionPanel'),board=$('parkBoard');
+ const make=(id,cls)=>{const e=document.createElement('div');e.id=id;if(cls)e.className=cls;panel.appendChild(e);return e};
+ const hud=make('parkHud'),sheet=make('parkSheet','parkSheet'),more=make('parkMore','parkSheet'),dock=make('parkDock');
+ const keep=[screen.querySelector('h2'),$('parkSummary'),$('parkTickets')],x=panel.querySelector('.popupX'),preview=$('shopPreview');
+ const rows=[$('expandParkBtn').parentNode,$('earnTicketsBtn').parentNode];
+ const old=[...panel.children].filter(e=>![hud,sheet,more,dock,board,x,preview].includes(e)&&!keep.includes(e));
+ more.append(...rows,$('parkInventory'),$('parkShop'));old.forEach(e=>{if(!rows.includes(e)&&e.id!=='parkInventory'&&e.id!=='parkShop')e.style.display='none'});
+ sheet.innerHTML='<div id="parkTiles"></div>';hud.append(...keep);
+ let cat=null;
+ function tiles(){const box=$('parkTiles');box.innerHTML='';sheet.classList.toggle('open',!!cat&&!parkVisitMode);if(!cat||parkVisitMode)return;const park=profileData.park;if(!park)return;
+  PARK_ITEMS.filter(i=>getParkCategory(i)===cat).forEach(item=>{const n=Number(park.items[item.id])||0,t=document.createElement('div');t.className='tile'+(parkSelected===item.id?' sel':'');
+   t.innerHTML='<button type="button">'+art(item)+'<b>'+item.name+'</b><small>'+(n?'Kho ×'+n:'🎟️ '+parkItemPrice(item))+'</small></button>'+(n?'<button type="button" class="more" aria-label="Mua thêm">+</button>':'');
+   t.firstChild.onclick=()=>{if(!n)return openShopPreview(item.id);parkSelected=item.id;show(null)};
+   const plus=t.querySelector('.more');if(plus)plus.onclick=()=>openShopPreview(item.id);box.appendChild(t)})}
+ function show(c,m){cat=c;more.classList.toggle('open',!!m);[...dock.children].forEach(b=>b.classList.toggle('on',b.dataset.k===(m?'more':c)));tiles()}
+ for(const [k,icon,label] of [['ride','🎢','Trò chơi'],['nature','🌳','Cây và trang trí'],['service','🏠','Công trình'],['more','⚙️','Vé, mở rộng, thăm bạn, tặng quà']]){const b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=icon;b.title=label;b.setAttribute('aria-label',label);
+  b.onclick=()=>{if(k==='more')show(null,!more.classList.contains('open'));else show(cat===k?null:k)};dock.appendChild(b)}
+ renderParkShop=tiles;
+ board.addEventListener('pointerdown',()=>show(null));
+ const close=closePark;closePark=function(){show(null);close()};
+})();
+</script>
+</body></html>
